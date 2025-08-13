@@ -1,0 +1,3099 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erick Breno - Portfolio Windows 11</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Boot Screen -->
+    <div id="boot-screen" style="display: none;">
+        <div class="windows-logo-boot">
+            <div class="windows-logo"></div>
+        </div>
+        <div class="boot-spinner"></div>
+        <p style="color: white; margin-top: 20px;">Iniciando Windows 11...</p>
+    </div>
+
+    <!-- Power Off Screen -->
+    <div id="power-off-screen" style="display: none;">
+        <div>
+            <i class="fas fa-power-off" style="font-size: 48px; margin-bottom: 20px;"></i>
+            <p>Desligando...</p>
+        </div>
+    </div>
+
+    <!-- Power Menu Window -->
+    <div id="power-menu-window" class="power-menu-window">
+        <div class="power-menu-header">
+            <h3 style="margin: 0; color: var(--text-color);">Opções de Energia</h3>
+            <button class="control-btn close" onclick="closePowerMenuWindow()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="power-menu-content">
+            <div class="power-menu-options">
+                <div class="power-menu-option" onclick="shutdownSystem(); closePowerMenuWindow();">
+                    <i class="fas fa-power-off" style="color: #e74c3c;"></i>
+                    <div class="option-info">
+                        <h4>Desligar</h4>
+                        <p>Desliga completamente o computador</p>
+                    </div>
+                </div>
+                <div class="power-menu-option" onclick="restartSystem(); closePowerMenuWindow();">
+                    <i class="fas fa-redo" style="color: #f39c12;"></i>
+                    <div class="option-info">
+                        <h4>Reiniciar</h4>
+                        <p>Reinicia o sistema</p>
+                    </div>
+                </div>
+                <div class="power-menu-option" onclick="sleepSystem(); closePowerMenuWindow();">
+                    <i class="fas fa-moon" style="color: #3498db;"></i>
+                    <div class="option-info">
+                        <h4>Suspender</h4>
+                        <p>Coloca o sistema em modo de suspensão</p>
+                    </div>
+                </div>
+                <div class="power-menu-option" onclick="closePowerMenuWindow();">
+                    <i class="fas fa-times" style="color: #95a5a6;"></i>
+                    <div class="option-info">
+                        <h4>Cancelar</h4>
+                        <p>Fechar este menu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop -->
+    <div class="desktop">
+        <!-- Desktop Icons -->
+        <div class="desktop-icons">
+            <div class="desktop-icon" data-app="about">
+                <i class="fas fa-user"></i>
+                <span>Sobre Mim</span>
+            </div>
+            <div class="desktop-icon" data-app="skills">
+                <i class="fas fa-code"></i>
+                <span>Habilidades</span>
+            </div>
+            <div class="desktop-icon" data-app="certificates">
+                <i class="fas fa-certificate"></i>
+                <span>Certificados</span>
+            </div>
+            <div class="desktop-icon" data-app="projects">
+                <i class="fas fa-briefcase"></i>
+                <span>Projetos</span>
+            </div>
+            <div class="desktop-icon" data-app="contact">
+                <i class="fas fa-envelope"></i>
+                <span>Contato</span>
+            </div>
+            <div class="desktop-icon" data-app="calculator">
+                <i class="fas fa-calculator"></i>
+                <span>Calculadora</span>
+            </div>
+        </div>
+
+        <div class="desktop-icons">
+          <div class="desktop-icon" data-app="notepad">
+                <i class="fas fa-sticky-note"></i>
+                <span>Bloco de Notas</span>
+            </div>
+            <div class="desktop-icon" data-app="browser">
+                <i class="fas fa-globe"></i>
+                <span>Navegador</span>
+            </div>
+            <div class="desktop-icon" data-app="minesweeper">
+                <i class="fas fa-bomb"></i>
+                <span>Campo Minado</span>
+            </div>
+            <div class="desktop-icon" data-app="shooter">
+                <i class="fas fa-crosshairs"></i>
+                <span>Metal Guns</span>
+            </div>
+            <div class="desktop-icon" data-app="settings">
+                <i class="fas fa-cog"></i>
+                <span>Configurações</span>
+        </div>
+        
+    </div>
+
+        <!-- Windows Container -->
+        <div class="windows-container">
+            <!-- About Window -->
+            <div class="window" id="about-window" data-app="about">
+                <div class="window-header">
+                    <div class="window-title">
+                        <i class="fas fa-user"></i>
+                        <span>Sobre Mim - Erick Breno</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="control-btn minimize"><i class="fas fa-minus"></i></button>
+                        <button class="control-btn maximize"><i class="fas fa-expand"></i></button>
+                        <button class="control-btn close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="profile-section">
+                        <div class="profile-avatar">
+                            <div class="avatar-placeholder">EB</div>
+                        </div>
+                        <h1>Erick Breno</h1>
+                        <p class="job-title">Desenvolvedor Full Stack & UI/UX Designer</p>
+                        <div class="profile-info">
+                            <div class="info-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>xique-xique</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>80+ anos de experiência</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>teste graduation</span>
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://github.com/erickbreno" target="_blank" class="social-btn">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://linkedin.com/in/erickbreno" target="_blank" class="social-btn">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="mailto:erick.breno@email.com" class="social-btn">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="about-details">
+                        <div class="detail-card">
+                            <h3><i class="fas fa-user"></i> Biografia</h3>
+                            <p>Desenvolvedor apaixonado por tecnologia e inovação, com mais de 6 anos de experiência criando soluções digitais que impactam positivamente a vida das pessoas. Especializado em desenvolvimento full stack e design de interfaces, combino conhecimento técnico com visão criativa para entregar produtos excepcionais.</p>
+                            <p>Formado em Ciência da Computação pela USP, sempre busco me manter atualizado com as últimas tendências tecnológicas. Acredito que a tecnologia deve ser acessível e intuitiva, por isso dedico especial atenção à experiência do usuário em todos os meus projetos.</p>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <h3><i class="fas fa-envelope"></i> Informações de Contato</h3>
+                            <div class="contact-info-grid">
+                                <div class="contact-info-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <div>
+                                        <strong>Email</strong>
+                                        <p>erick.breno@email.com</p>
+                                    </div>
+                                </div>
+                                <div class="contact-info-item">
+                                    <i class="fas fa-phone"></i>
+                                    <div>
+                                        <strong>Telefone</strong>
+                                        <p>+55 (11) 99999-9999</p>
+                                    </div>
+                                </div>
+                                <div class="contact-info-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>
+                                        <strong>Localização</strong>
+                                        <p>São Paulo, SP - Brasil</p>
+                                    </div>
+                                </div>
+                                <div class="contact-info-item">
+                                    <i class="fas fa-calendar"></i>
+                                    <div>
+                                        <strong>Disponibilidade</strong>
+                                        <p>Projetos freelance e consultorias</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <h3><i class="fas fa-briefcase"></i> Experiência Profissional</h3>
+                            <div class="experience-timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-marker"></div>
+                                    <div class="timeline-content">
+                                        <h4>Senior Full Stack Developer</h4>
+                                        <p class="company">TechCorp Solutions • 2022 - Presente</p>
+                                        <p>Liderança técnica em projetos de grande escala, mentoria de equipe e implementação de arquiteturas escaláveis usando React, Node.js e AWS.</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-marker"></div>
+                                    <div class="timeline-content">
+                                        <h4>Full Stack Developer</h4>
+                                        <p class="company">StartupXYZ • 2020 - 2022</p>
+                                        <p>Desenvolvimento de aplicações web modernas, integração de APIs e otimização de performance em ambiente ágil.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Window -->
+            <div class="window" id="skills-window" data-app="skills">
+                <div class="window-header">
+                    <div class="window-title">
+                        <i class="fas fa-code"></i>
+                        <span>Habilidades Técnicas</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="control-btn minimize"><i class="fas fa-minus"></i></button>
+                        <button class="control-btn maximize"><i class="fas fa-expand"></i></button>
+                        <button class="control-btn close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="skills-header">
+                        <h1>Minhas Habilidades Técnicas</h1>
+                        <p>Visualização das minhas competências em diferentes tecnologias</p>
+                    </div>
+                    
+                    <div class="skills-overview">
+                        <div class="skill-summary">
+                            <div class="summary-item">
+                                <h3>Frontend</h3>
+                                <div class="summary-score">92%</div>
+                            </div>
+                            <div class="summary-item">
+                                <h3>Backend</h3>
+                                <div class="summary-score">88%</div>
+                            </div>
+                            <div class="summary-item">
+                                <h3>DevOps</h3>
+                                <div class="summary-score">85%</div>
+                            </div>
+                            <div class="summary-item">
+                                <h3>Mobile</h3>
+                                <div class="summary-score">78%</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-detailed">
+                        <div class="skill-category-detailed">
+                            <h3><i class="fas fa-desktop"></i> Frontend Development</h3>
+                            <div class="skills-list-detailed">
+                                <div class="skill-item-detailed">
+                                    <div class="skill-info">
+                                        <span class="skill-name">React.js</span>
+                                        <span class="skill-level">Expert</span>
+                                        <span class="skill-percentage">95%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" data-width="95"></div>
+                                    </div>
+                                    <div class="skill-experience">4+ anos • 50+ projetos</div>
+                                </div>
+                                <div class="skill-item-detailed">
+                                    <div class="skill-info">
+                                        <span class="skill-name">Vue.js</span>
+                                        <span class="skill-level">Advanced</span>
+                                        <span class="skill-percentage">88%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" data-width="88"></div>
+                                    </div>
+                                    <div class="skill-experience">3+ anos • 30+ projetos</div>
+                                </div>
+                                <div class="skill-item-detailed">
+                                    <div class="skill-info">
+                                        <span class="skill-name">TypeScript</span>
+                                        <span class="skill-level">Advanced</span>
+                                        <span class="skill-percentage">92%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" data-width="92"></div>
+                                    </div>
+                                    <div class="skill-experience">3+ anos • 40+ projetos</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-category-detailed">
+                            <h3><i class="fas fa-server"></i> Backend Development</h3>
+                            <div class="skills-list-detailed">
+                                <div class="skill-item-detailed">
+                                    <div class="skill-info">
+                                        <span class="skill-name">Node.js</span>
+                                        <span class="skill-level">Expert</span>
+                                        <span class="skill-percentage">93%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" data-width="93"></div>
+                                    </div>
+                                    <div class="skill-experience">5+ anos • 60+ projetos</div>
+                                </div>
+                                <div class="skill-item-detailed">
+                                    <div class="skill-info">
+                                        <span class="skill-name">Python</span>
+                                        <span class="skill-level">Advanced</span>
+                                        <span class="skill-percentage">87%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" data-width="87"></div>
+                                    </div>
+                                    <div class="skill-experience">4+ anos • 35+ projetos</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificates Window -->
+            <div class="window" id="certificates-window" data-app="certificates">
+                <div class="window-header">
+                    <div class="window-title">
+                        <i class="fas fa-certificate"></i>
+                        <span>Certificados</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="control-btn minimize"><i class="fas fa-minus"></i></button>
+                        <button class="control-btn maximize"><i class="fas fa-expand"></i></button>
+                        <button class="control-btn close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="certificates-header">
+                        <h1>Certificações Profissionais</h1>
+                        <p>Minhas certificações e cursos concluídos com detalhes do conteúdo aprendido</p>
+                    </div>
+                    
+                    <div class="certificates-grid">
+                        <div class="certificate-card">
+                            <div class="certificate-header">
+                                <div class="certificate-icon aws">
+                                    <i class="fab fa-aws"></i>
+                                </div>
+                                <div class="certificate-info">
+                                    <h3>AWS Solutions Architect Professional</h3>
+                                    <p class="certificate-issuer">Amazon Web Services</p>
+                                    <p class="certificate-date">Obtido em: Março 2023</p>
+                                </div>
+                                <div class="certificate-badge">
+                                    <i class="fas fa-certificate"></i>
+                                </div>
+                            </div>
+                            <div class="certificate-content">
+                                <h4>Conteúdo do Curso:</h4>
+                                <ul class="course-topics">
+                                    <li>Arquitetura de soluções escaláveis na AWS</li>
+                                    <li>Design de sistemas distribuídos e resilientes</li>
+                                    <li>Otimização de custos e performance</li>
+                                    <li>Segurança e compliance em cloud</li>
+                                    <li>Migração de aplicações para AWS</li>
+                                </ul>
+                                <h4>O que aprendi:</h4>
+                                <p>Domínio completo dos serviços AWS para arquitetar soluções enterprise, incluindo EC2, S3, RDS, Lambda, CloudFormation e muito mais. Capacidade de projetar sistemas altamente disponíveis e tolerantes a falhas.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="certificate-card">
+                            <div class="certificate-header">
+                                <div class="certificate-icon google">
+                                    <i class="fab fa-google"></i>
+                                </div>
+                                <div class="certificate-info">
+                                    <h3>Google Cloud Professional Developer</h3>
+                                    <p class="certificate-issuer">Google Cloud Platform</p>
+                                    <p class="certificate-date">Obtido em: Janeiro 2023</p>
+                                </div>
+                                <div class="certificate-badge">
+                                    <i class="fas fa-certificate"></i>
+                                </div>
+                            </div>
+                            <div class="certificate-content">
+                                <h4>Conteúdo do Curso:</h4>
+                                <ul class="course-topics">
+                                    <li>Desenvolvimento de aplicações cloud-native</li>
+                                    <li>Containerização com Docker e Kubernetes</li>
+                                    <li>APIs e microserviços no GCP</li>
+                                    <li>Machine Learning e AI services</li>
+                                    <li>DevOps e CI/CD pipelines</li>
+                                </ul>
+                                <h4>O que aprendi:</h4>
+                                <p>Desenvolvimento profissional de aplicações na Google Cloud, utilizando serviços como App Engine, Cloud Functions, BigQuery e TensorFlow. Expertise em arquiteturas serverless e containerizadas.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="certificate-card">
+                            <div class="certificate-header">
+                                <div class="certificate-icon react">
+                                    <i class="fab fa-react"></i>
+                                </div>
+                                <div class="certificate-info">
+                                    <h3>React Advanced Patterns & Performance</h3>
+                                    <p class="certificate-issuer">Meta (Facebook)</p>
+                                    <p class="certificate-date">Obtido em: Setembro 2022</p>
+                                </div>
+                                <div class="certificate-badge">
+                                    <i class="fas fa-certificate"></i>
+                                </div>
+                            </div>
+                            <div class="certificate-content">
+                                <h4>Conteúdo do Curso:</h4>
+                                <ul class="course-topics">
+                                    <li>Advanced React Hooks e Custom Hooks</li>
+                                    <li>Performance optimization techniques</li>
+                                    <li>State management com Context API e Redux</li>
+                                    <li>Server-Side Rendering com Next.js</li>
+                                    <li>Testing com Jest e React Testing Library</li>
+                                </ul>
+                                <h4>O que aprendi:</h4>
+                                <p>Técnicas avançadas de React para construir aplicações performáticas e escaláveis. Domínio de padrões como render props, higher-order components e compound components. Otimização de re-renders e lazy loading.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Window -->
+            <div class="window" id="projects-window" data-app="projects">
+                <div class="window-header">
+                    <div class="window-title">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Projetos</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="control-btn minimize"><i class="fas fa-minus"></i></button>
+                        <button class="control-btn maximize"><i class="fas fa-expand"></i></button>
+                        <button class="control-btn close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="projects-header">
+                        <h1>Meus Projetos</h1>
+                        <p>Uma seleção dos projetos mais relevantes que desenvolvi</p>
+                    </div>
+                    
+                    <div class="projects-filter">
+                        <button class="filter-btn active" data-filter="all">Todos</button>
+                        <button class="filter-btn" data-filter="web">Web</button>
+                        <button class="filter-btn" data-filter="mobile">Mobile</button>
+                        <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+                    </div>
+                    
+                    <div class="projects-grid">
+                        <div class="project-card" data-category="fullstack">
+                            <div class="project-image">
+                                <div class="project-placeholder">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span>E-commerce</span>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <div class="project-header">
+                                    <h3>E-commerce Platform</h3>
+                                    <span class="status completed">Concluído</span>
+                                </div>
+                                <p>Plataforma completa de e-commerce com painel administrativo, sistema de pagamentos e analytics</p>
+                                <div class="tech-stack">
+                                    <span class="tech-tag">React</span>
+                                    <span class="tech-tag">Node.js</span>
+                                    <span class="tech-tag">PostgreSQL</span>
+                                    <span class="tech-tag">Stripe</span>
+                                </div>
+                                <div class="project-stats">
+                                    <span><i class="fas fa-eye"></i> 15.2k</span>
+                                    <span><i class="fas fa-heart"></i> 892</span>
+                                    <span><i class="fas fa-star"></i> 4.8</span>
+                                </div>
+                                <div class="project-actions">
+                                    <button class="btn-primary"><i class="fab fa-github"></i> Código</button>
+                                    <button class="btn-secondary"><i class="fas fa-external-link-alt"></i> Demo</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card" data-category="mobile">
+                            <div class="project-image">
+                                <div class="project-placeholder">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <span>Banking App</span>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <div class="project-header">
+                                    <h3>Mobile Banking App</h3>
+                                    <span class="status completed">Concluído</span>
+                                </div>
+                                <p>Aplicativo mobile para serviços bancários com foco em segurança e UX</p>
+                                <div class="tech-stack">
+                                    <span class="tech-tag">React Native</span>
+                                    <span class="tech-tag">Firebase</span>
+                                    <span class="tech-tag">Redux</span>
+                                </div>
+                                <div class="project-stats">
+                                    <span><i class="fas fa-eye"></i> 20.3k</span>
+                                    <span><i class="fas fa-heart"></i> 1.2k</span>
+                                    <span><i class="fas fa-star"></i> 4.9</span>
+                                </div>
+                                <div class="project-actions">
+                                    <button class="btn-primary"><i class="fab fa-github"></i> Código</button>
+                                    <button class="btn-secondary"><i class="fas fa-external-link-alt"></i> Demo</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card" data-category="web">
+                            <div class="project-image">
+                                <div class="project-placeholder">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Analytics</span>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <div class="project-header">
+                                    <h3>AI-Powered Analytics</h3>
+                                    <span class="status in-progress">Em desenvolvimento</span>
+                                </div>
+                                <p>Dashboard de analytics com insights gerados por inteligência artificial</p>
+                                <div class="tech-stack">
+                                    <span class="tech-tag">Vue.js</span>
+                                    <span class="tech-tag">Python</span>
+                                    <span class="tech-tag">TensorFlow</span>
+                                    <span class="tech-tag">D3.js</span>
+                                </div>
+                                <div class="project-stats">
+                                    <span><i class="fas fa-eye"></i> 12.1k</span>
+                                    <span><i class="fas fa-heart"></i> 721</span>
+                                    <span><i class="fas fa-star"></i> 4.7</span>
+                                </div>
+                                <div class="project-actions">
+                                    <button class="btn-primary"><i class="fab fa-github"></i> Código</button>
+                                    <button class="btn-secondary"><i class="fas fa-external-link-alt"></i> Demo</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Window -->
+            <div class="window" id="contact-window" data-app="contact">
+                <div class="window-header">
+                    <div class="window-title">
+                        <i class="fas fa-envelope"></i>
+                        <span>Contato</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="control-btn minimize"><i class="fas fa-minus"></i></button>
+                        <button class="control-btn maximize"><i class="fas fa-expand"></i></button>
+                        <button class="control-btn close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="contact-header">
+                        <h1>Entre em Contato</h1>
+                        <p>Interessado em trabalhar juntos? Vamos conversar sobre seu próximo projeto!</p>
+                    </div>
+                    
+                    <div class="contact-container">
+                        <div class="contact-info">
+                            <div class="contact-card">
+                                <h3><i class="fas fa-envelope"></i> Informações de Contato</h3>
+                                <div class="contact-methods">
+                                    <div class="contact-method">
+                                        <div class="method-icon">
+                                            <i class="fas fa-envelope"></i>
+                                        </div>
+                                        <div class="method-info">
+                                            <h4>Email</h4>
+                                            <p>erick.breno@email.com</p>
+                                        </div>
+                                    </div>
+                                    <div class="contact-method">
+                                        <div class="method-icon">
+                                            <i class="fas fa-phone"></i>
+                                        </div>
+                                        <div class="method-info">
+                                            <h4>Telefone</h4>
+                                            <p>+55 (11) 99999-9999</p>
+                                        </div>
+                                    </div>
+                                    <div class="contact-method">
+                                        <div class="method-icon">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                        </div>
+                                        <div class="method-info">
+                                            <h4>Localização</h4>
+                                            <p>São Paulo, Brasil</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <h3>Redes Sociais</h3>
+                                <div class="social-links-contact">
+                                    <a href="https://linkedin.com/in/erickbreno" target="_blank" class="social-link">
+                                        <i class="fab fa-linkedin"></i>
+                                        <span>LinkedIn</span>
+                                    </a>
+                                    <a href="https://github.com/erickbreno" target="_blank" class="social-link">
+                                        <i class="fab fa-github"></i>
+                                        <span>GitHub</span>
+                                    </a>
+                                    <a href="https://twitter.com/erickbreno" target="_blank" class="social-link">
+                                        <i class="fab fa-twitter"></i>
+                                        <span>Twitter</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-form-container">
+                            <form class="contact-form" id="contactForm">
+                                <h3>Envie uma Mensagem</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="name">Nome *</label>
+                                        <input type="text" id="name" name="name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email">Email *</label>
+                                        <input type="email" id="email" name="email" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="subject">Assunto *</label>
+                                    <input type="text" id="subject" name="subject" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">Mensagem *</label>
+                                    <textarea id="message" name="message" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary full-width">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Enviar Mensagem
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculator Window -->
+            <div class="window" id="calculator-window" data-app="calculator">
+                <div class="window-header">
+                    <div class="window-title">
+                        <i class="fas fa-calculator"></i>
+                        <span>Calculadora</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="control-btn minimize"><i class="fas fa-minus"></i></button>
+                        <button class="control-btn maximize"><i class="fas fa-expand"></i></button>
+                        <button class="control-btn close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="calculator">
+                        <div class="calculator-display">
+                            <div class="display-history" id="calcHistory"></div>
+                            <div class="display-result" id="calcDisplay">0</div>
+                        </div>
+                        <div class="calculator-buttons">
+                            <button class="calc-btn function" onclick="clearCalculator()">C</button>
+                            <button class="calc-btn function" onclick="clearEntry()">CE</button>
+                            <button class="calc-btn function" onclick="backspace()">⌫</button>
+                            <button class="calc-btn operator" onclick="inputOperator('/')">÷</button>
+                            
+                            <button class="calc-btn number" onclick="inputNumber('7')">7</button>
+                            <button class="calc-btn number" onclick="inputNumber('8')">8</button>
+                            <button class="calc-btn number" onclick="inputNumber('9')">9</button>
+                            <button class="calc-btn operator" onclick="inputOperator('*')">×</button>
+                            
+                            <button class="calc-btn number" onclick="inputNumber('4')">4</button>
+                            <button class="calc-btn number" onclick="inputNumber('5')">5</button>
+                            <button class="calc-btn number" onclick="inputNumber('6')">6</button>
+                            <button class="calc-btn operator" onclick="inputOperator('-')">−</button>
+                            
+                            <button class="calc-btn number" onclick="inputNumber('1')">1</button>
+                            <button class="calc-btn number" onclick="inputNumber('2')">2</button>
+                            <button class="calc-btn number" onclick="inputNumber('3')">3</button>
+                            <button class="calc-btn operator" onclick="inputOperator('+')">+</button>
+                            
+                            <button class="calc-btn number zero" onclick="inputNumber('0')">0</button>
+                            <button class="calc-btn number" onclick="inputDecimal()">.</button>
+                            <button class="calc-btn equals" onclick="calculate()">=</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notepad Window -->
+            <div class="window" id="notepad-window" data-app="notepad">
+                <div class="window-header">
+                    <div class="window-title">
+                        <i class="fas fa-sticky-note"></i>
+                        <span>Bloco de Notas</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="control-btn minimize"><i class="fas fa-minus"></i></button>
+                        <button class="control-btn maximize"><i class="fas fa-expand"></i></button>
+                        <button class="control-btn close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="notepad">
+                        <div class="notepad-toolbar">
+                            <div class="toolbar-group">
+                                <button class="toolbar-btn" onclick="newNote()">
+                                    <i class="fas fa-file"></i> Novo
+                                </button>
+                                <button class="toolbar-btn" onclick="saveNote()">
+                                    <i class="fas fa-save"></i> Salvar
+                                </button>
+                                <button class="toolbar-btn" onclick="openNote()">
+                                    <i class="fas fa-folder-open"></i> Abrir
+                                </button>
+                            </div>
+                            <div class="toolbar-group">
+                                <select class="font-select" onchange="changeFontSize(this.value)">
+                                    <option value="12">12px</option>
+                                    <option value="14" selected>14px</option>
+                                    <option value="16">16px</option>
+                                    <option value="18">18px</option>
+                                    <option value="20">20px</option>
+                                </select>
+                                <button class="toolbar-btn" onclick="toggleBold()">
+                                    <i class="fas fa-bold"></i>
+                                </button>
+                                <button class="toolbar-btn" onclick="toggleItalic()">
+                                    <i class="fas fa-italic"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <textarea class="notepad-editor" id="notepadEditor" placeholder="Digite suas anotações aqui...">Bem-vindo ao Bloco de Notas!
+
+Este é um editor de texto funcional onde você pode:
+
+✓ Escrever suas anotações
+✓ Alterar o tamanho da fonte
+✓ Salvar e abrir arquivos
+✓ Contar palavras e caracteres
+✓ Aplicar formatação básica
+
+Experimente as funcionalidades!</textarea>
+                        <div class="notepad-status">
+                            <span id="wordCount">Palavras: 0</span>
+                            <span id="charCount">Caracteres: 0</span>
+                            <span id="lineCount">Linhas: 1</span>
+                            <span id="saveStatus">Não salvo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Browser Window -->
+            <div class="window" id="browser-window" data-app="browser">
+                <div class="window-header">
+                    <div class="window-title">
+                        <i class="fas fa-globe"></i>
+                        <span>Navegador Web</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="control-btn minimize"><i class="fas fa-minus"></i></button>
+                        <button class="control-btn maximize"><i class="fas fa-expand"></i></button>
+                        <button class="control-btn close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="browser">
+                        <div class="browser-toolbar">
+                            <div class="navigation-buttons">
+                                <button class="nav-btn" onclick="browserBack()" id="backBtn" disabled>
+                                    <i class="fas fa-arrow-left"></i>
+                                </button>
+                                <button class="nav-btn" onclick="browserForward()" id="forwardBtn" disabled>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                                <button class="nav-btn" onclick="browserRefresh()">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                            </div>
+                            <div class="address-bar">
+                                <input type="text" id="addressBar" placeholder="Digite uma URL ou pesquise..." 
+                                       value="https://portfolio.erickbreno.dev" onkeypress="handleAddressBarEnter(event)">
+                                <button class="go-btn" onclick="navigateToUrl()">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                            <div class="browser-actions">
+                                <button class="action-btn" onclick="addBookmark()">
+                                    <i class="fas fa-bookmark"></i>
+                                </button>
+                                <button class="action-btn" onclick="showBookmarks()">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="browser-content">
+                            <div class="browser-frame" id="browserFrame">
+                                <div class="browser-home">
+                                    <div class="home-header">
+                                        <h2>Navegador Web Portfolio</h2>
+                                        <p>Explore a web com este navegador integrado</p>
+                                    </div>
+                                    
+                                    <div class="quick-links">
+                                        <h3>Links Rápidos</h3>
+                                        <div class="links-grid">
+                                            <a href="#" onclick="navigateToSite('https://github.com')" class="quick-link">
+                                                <i class="fab fa-github"></i>
+                                                <span>GitHub</span>
+                                            </a>
+                                            <a href="#" onclick="navigateToSite('https://stackoverflow.com')" class="quick-link">
+                                                <i class="fab fa-stack-overflow"></i>
+                                                <span>Stack Overflow</span>
+                                            </a>
+                                            <a href="#" onclick="navigateToSite('https://developer.mozilla.org')" class="quick-link">
+                                                <i class="fab fa-firefox"></i>
+                                                <span>MDN Web Docs</span>
+                                            </a>
+                                            <a href="#" onclick="navigateToSite('https://codepen.io')" class="quick-link">
+                                                <i class="fab fa-codepen"></i>
+                                                <span>CodePen</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="bookmarks-section" id="bookmarksSection">
+                                        <h3>Favoritos</h3>
+                                        <div class="bookmarks-list" id="bookmarksList">
+                                            <div class="bookmark-item">
+                                                <i class="fas fa-bookmark"></i>
+                                                <span>Meu Portfolio</span>
+                                                <button onclick="removeBookmark(this)">×</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <iframe id="browserIframe" style="display: none;" width="100%" height="100%" frameborder="0"></iframe>
+                                
+                                <div class="loading-screen" id="loadingScreen" style="display: none;">
+                                    <div class="loading-spinner"></div>
+                                    <p>Carregando...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Minesweeper Window -->
+            <div class="window" id="minesweeper-window" data-app="minesweeper">
+                <div class="window-header">
+                    <div class="window-title">
+                        <i class="fas fa-bomb"></i>
+                        <span>Campo Minado</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="control-btn minimize"><i class="fas fa-minus"></i></button>
+                        <button class="control-btn maximize"><i class="fas fa-expand"></i></button>
+                        <button class="control-btn close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="minesweeper">
+                        <div class="game-header">
+                            <div class="game-info">
+                                <div class="info-item">
+                                    <i class="fas fa-bomb"></i>
+                                    <span id="mineCount">10</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span id="timer">000</span>
+                                </div>
+                            </div>
+                            <button class="new-game-btn" onclick="newMinesweeperGame()">
+                                <i class="fas fa-smile" id="gameStatus"></i>
+                            </button>
+                            <div class="difficulty-selector">
+                                <select id="difficulty" onchange="changeDifficulty()">
+                                    <option value="easy">Fácil (9x9)</option>
+                                    <option value="medium">Médio (16x16)</option>
+                                    <option value="hard">Difícil (16x30)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="game-board" id="gameBoard"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shooter Game Window -->
+            <div class="window" id="shooter-window" data-app="shooter">
+                <div class="window-header">
+                    <div class="window-title">
+                        <i class="fas fa-crosshairs"></i>
+                        <span>Metal Guns</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="control-btn minimize"><i class="fas fa-minus"></i></button>
+                        <button class="control-btn maximize"><i class="fas fa-expand"></i></button>
+                        <button class="control-btn close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="shooter-game" id="shooter-game-container">
+                        <canvas id="shooter-canvas" class="game-canvas"></canvas>
+                        
+                        <div class="game-hud">
+                            <div>Pontuação: <span id="shooter-score">0</span></div>
+                            <div>Vida: <span id="shooter-health">100</span></div>
+                        </div>
+                        
+                        <div class="game-controls">
+                            <div>WASD/Setas: Mover</div>
+                            <div>Espaço/Click: Atirar</div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 20px;">
+                            <button class="btn-primary" onclick="window.portfolioInstance?.startShooterGame()">
+                                <i class="fas fa-play"></i> Iniciar Jogo
+                            </button>
+                            <button class="btn-secondary" onclick="window.portfolioInstance?.stopShooterGame()">
+                                <i class="fas fa-stop"></i> Parar Jogo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Window -->
+            <div class="window" id="settings-window" data-app="settings">
+                <div class="window-header">
+                    <div class="window-title">
+                        <i class="fas fa-cog"></i>
+                        <span>Configurações</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="control-btn minimize"><i class="fas fa-minus"></i></button>
+                        <button class="control-btn maximize"><i class="fas fa-expand"></i></button>
+                        <button class="control-btn close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="settings-container">
+                        <div class="settings-sidebar">
+                            <div class="settings-nav">
+                                <button class="nav-item active" data-section="appearance">
+                                    <i class="fas fa-palette"></i>
+                                    <span>Aparência</span>
+                                </button>
+                                <button class="nav-item" data-section="wallpaper">
+                                    <i class="fas fa-image"></i>
+                                    <span>Papel de Parede</span>
+                                </button>
+                                <button class="nav-item" data-section="system">
+                                    <i class="fas fa-desktop"></i>
+                                    <span>Sistema</span>
+                                </button>
+                                <button class="nav-item" data-section="notifications">
+                                    <i class="fas fa-bell"></i>
+                                    <span>Notificações</span>
+                                </button>
+                                <button class="nav-item" data-section="about">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span>Sobre</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-content">
+                            <!-- Appearance Settings -->
+                            <div class="settings-section active" id="appearance-section">
+                                <h2>Aparência</h2>
+                                <p>Personalize a aparência da interface</p>
+                                
+                                <!-- Theme Options - Updated -->
+                                <div class="setting-group">
+                                    <h3>Tema</h3>
+                                    <div class="theme-options">
+                                        <div class="theme-option active" data-theme="dark">
+                                            <div class="theme-preview dark-theme"></div>
+                                            <span>Escuro</span>
+                                        </div>
+                                        <div class="theme-option" data-theme="light">
+                                            <div class="theme-preview default-theme"></div>
+                                            <span>Claro</span>
+                                        </div>
+                                        <div class="theme-option" data-theme="purple">
+                                            <div class="theme-preview purple-theme"></div>
+                                            <span>Roxo</span>
+                                        </div>
+                                        <div class="theme-option" data-theme="green">
+                                            <div class="theme-preview green-theme"></div>
+                                            <span>Verde</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="setting-group">
+                                    <h3>Transparência</h3>
+                                    <div class="setting-item">
+                                        <label>Transparência das Janelas</label>
+                                        <div class="slider-container">
+                                            <input type="range" id="transparencySlider" min="70" max="100" value="95" 
+                                                   onchange="changeTransparency(this.value)">
+                                            <span id="transparencyValue">95%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="setting-group">
+                                    <h3>Animações</h3>
+                                    <div class="setting-item">
+                                        <label>Ativar Animações</label>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="animationsToggle" checked onchange="toggleAnimations(this.checked)">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Wallpaper Settings -->
+                            <div class="settings-section" id="wallpaper-section">
+                                <h2>Papel de Parede</h2>
+                                <p>Escolha ou personalize seu papel de parede</p>
+                                
+                                <div class="wallpaper-options">
+                                    <div class="wallpaper-option active" data-wallpaper="default">
+                                        <div class="wallpaper-preview default-wallpaper"></div>
+                                        <span>Padrão</span>
+                                    </div>
+                                    <div class="wallpaper-option" data-wallpaper="gradient1">
+                                        <div class="wallpaper-preview gradient1-wallpaper"></div>
+                                        <span>Gradiente Azul</span>
+                                    </div>
+                                    <div class="wallpaper-option" data-wallpaper="gradient2">
+                                        <div class="wallpaper-preview gradient2-wallpaper"></div>
+                                        <span>Gradiente Roxo</span>
+                                    </div>
+                                    <div class="wallpaper-option" data-wallpaper="gradient3">
+                                        <div class="wallpaper-preview gradient3-wallpaper"></div>
+                                        <span>Gradiente Verde</span>
+                                    </div>
+                                    <div class="wallpaper-option" data-wallpaper="solid">
+                                        <div class="wallpaper-preview solid-wallpaper"></div>
+                                        <span>Cor Sólida</span>
+                                    </div>
+                                    <div class="wallpaper-option" data-wallpaper="custom">
+                                        <div class="wallpaper-preview custom-wallpaper">
+                                            <i class="fas fa-plus"></i>
+                                        </div>
+                                        <span>Personalizado</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="custom-wallpaper-section" id="customWallpaperSection" style="display: none;">
+                                    <h3>Upload de Imagem</h3>
+                                    <div class="file-upload">
+                                        <input type="file" id="wallpaperUpload" accept="image/*" onchange="uploadWallpaper(this)" style="display: none;">
+                                        <label for="wallpaperUpload" class="upload-btn">
+                                            <i class="fas fa-upload"></i>
+                                            Escolher Imagem
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- System Settings -->
+                            <div class="settings-section" id="system-section">
+                                <h2>Sistema</h2>
+                                <p>Configurações do sistema e interface</p>
+                                
+                                <div class="setting-group">
+                                    <h3>Interface</h3>
+                                    <div class="setting-item">
+                                        <label>Tamanho dos Ícones</label>
+                                        <div class="slider-container">
+                                            <input type="range" id="iconSizeSlider" min="24" max="48" value="32" 
+                                                   onchange="changeIconSize(this.value)">
+                                            <span id="iconSizeValue">32px</span>
+                                        </div>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label>Auto-ocultar Taskbar</label>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="autoHideTaskbar" onchange="toggleAutoHideTaskbar(this.checked)">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="setting-group">
+                                    <h3>Performance</h3>
+                                    <div class="setting-item">
+                                        <label>Reduzir Animações</label>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="reduceAnimations" onchange="toggleReduceAnimations(this.checked)">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label>Modo de Alto Contraste</label>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="highContrast" onchange="toggleHighContrast(this.checked)">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Notifications Settings -->
+                            <div class="settings-section" id="notifications-section">
+                                <h2>Notificações</h2>
+                                <p>Configure as notificações do sistema</p>
+                                
+                                <div class="setting-group">
+                                    <div class="setting-item">
+                                        <label>Notificações do Sistema</label>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="systemNotifications" checked onchange="toggleSystemNotifications(this.checked)">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label>Sons de Notificação</label>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="notificationSounds" checked onchange="toggleNotificationSounds(this.checked)">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label>Mostrar na Tela de Bloqueio</label>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="lockScreenNotifications" onchange="toggleLockScreenNotifications(this.checked)">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="setting-group">
+                                    <h3>Posição das Notificações</h3>
+                                    <div class="notification-position">
+                                        <label>
+                                            <input type="radio" name="notificationPosition" value="top-right" checked>
+                                            <span>Superior Direita</span>
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="notificationPosition" value="top-left">
+                                            <span>Superior Esquerda</span>
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="notificationPosition" value="bottom-right">
+                                            <span>Inferior Direita</span>
+                                        </label>
+                                        <label>
+                                            <input type="radio" name="notificationPosition" value="bottom-left">
+                                            <span>Inferior Esquerda</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- About Settings -->
+                            <div class="settings-section" id="about-section">
+                                <h2>Sobre</h2>
+                                <p>Informações sobre o sistema</p>
+                                
+                                <div class="about-info">
+                                    <div class="system-info">
+                                        <h3>Portfolio Windows 11</h3>
+                                        <div class="info-grid">
+                                            <div class="info-item">
+                                                <span class="info-label">Versão:</span>
+                                                <span class="info-value">2.0.0 (No Charts)</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="info-label">Desenvolvedor:</span>
+                                                <span class="info-value">Erick Breno</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="info-label">Tecnologias:</span>
+                                                <span class="info-value">HTML5, CSS3, JavaScript</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="info-label">Data de Criação:</span>
+                                                <span class="info-value">2024</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="system-specs">
+                                        <h3>Especificações do Sistema</h3>
+                                        <div class="spec-item">
+                                            <i class="fas fa-microchip"></i>
+                                            <div>
+                                                <strong>Processador</strong>
+                                                <p id="processorInfo">Detectando...</p>
+                                            </div>
+                                        </div>
+                                        <div class="spec-item">
+                                            <i class="fas fa-memory"></i>
+                                            <div>
+                                                <strong>Memória</strong>
+                                                <p id="memoryInfo">Detectando...</p>
+                                            </div>
+                                        </div>
+                                        <div class="spec-item">
+                                            <i class="fas fa-display"></i>
+                                            <div>
+                                                <strong>Resolução</strong>
+                                                <p id="resolutionInfo">Detectando...</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="reset-section">
+                                        <h3>Restaurar Configurações</h3>
+                                        <p>Restaurar todas as configurações para os valores padrão</p>
+                                        <button class="btn-danger" onclick="resetAllSettings()">
+                                            <i class="fas fa-undo"></i>
+                                            Restaurar Padrões
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Menu -->
+        <div class="start-menu" id="startMenu">
+            <div class="start-menu-header">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Digite aqui para pesquisar" id="startMenuSearch" oninput="searchStartMenu(this.value)">
+                </div>
+            </div>
+            
+            <div class="start-menu-content">
+                <div class="app-category">
+                    <h3>Portfólio</h3>
+                    <div class="apps-grid">
+                        <div class="start-app" data-app="about">
+                            <i class="fas fa-user"></i>
+                            <span>Sobre Mim</span>
+                        </div>
+                        <div class="start-app" data-app="skills">
+                            <i class="fas fa-code"></i>
+                            <span>Habilidades</span>
+                        </div>
+                        <div class="start-app" data-app="certificates">
+                            <i class="fas fa-certificate"></i>
+                            <span>Certificados</span>
+                        </div>
+                        <div class="start-app" data-app="projects">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Projetos</span>
+                        </div>
+                        <div class="start-app" data-app="contact">
+                            <i class="fas fa-envelope"></i>
+                            <span>Contato</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="app-category">
+                    <h3>Aplicativos</h3>
+                    <div class="apps-grid">
+                        <div class="start-app" data-app="calculator">
+                            <i class="fas fa-calculator"></i>
+                            <span>Calculadora</span>
+                        </div>
+                        <div class="start-app" data-app="notepad">
+                            <i class="fas fa-sticky-note"></i>
+                            <span>Bloco de Notas</span>
+                        </div>
+                        <div class="start-app" data-app="browser">
+                            <i class="fas fa-globe"></i>
+                            <span>Navegador</span>
+                        </div>
+                        <div class="start-app" data-app="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Configurações</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="app-category">
+                    <h3>Jogos</h3>
+                    <div class="apps-grid">
+                        <div class="start-app" data-app="minesweeper">
+                            <i class="fas fa-bomb"></i>
+                            <span>Campo Minado</span>
+                        </div>
+                        <div class="start-app" data-app="shooter">
+                            <i class="fas fa-crosshairs"></i>
+                            <span>Metal Guns</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Start Menu Footer -->
+            <div class="start-menu-footer">
+                <div class="user-profile">
+                    <div class="avatar-placeholder-sm">EB</div>
+                    <span>Erick Breno</span>
+                </div>
+                <div class="power-button" onclick="showPowerMenuWindow()">
+                    <i class="fas fa-power-off"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Taskbar -->
+        <div class="taskbar" id="taskbar">
+            <div class="taskbar-left">
+                <button class="start-button" id="startButton">
+                    <div class="windows-logo"></div>
+                </button>
+                
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Pesquisar">
+                </div>
+            </div>
+            
+            <div class="taskbar-center">
+                <div class="running-apps" id="runningApps"></div>
+            </div>
+            
+            <div class="taskbar-right">
+                <div class="system-tray">
+                    <i class="fas fa-bell notification-icon" id="notificationIcon"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-volume-up"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                    <div class="clock" id="clock">
+                        <div class="time"></div>
+                        <div class="date"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Panel -->
+        <div class="notification-panel" id="notificationPanel">
+            <div class="notification-header">
+                <h3>Notificações</h3>
+                <button class="clear-notifications" onclick="clearAllNotifications()">Limpar</button>
+            </div>
+            <div class="notifications-list" id="notificationsList">
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h4>Bem-vindo ao meu Portfolio!</h4>
+                        <p>Explore todas as funcionalidades clicando nos ícones da área de trabalho.</p>
+                        <span class="notification-time">Agora</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
+
+```typescriptreact file="script.js"
+[v0-no-op-code-block-prefix]// Portfolio Windows 11 - Main JavaScript File (FIXED & REFACTORED)
+// Author: Erick Breno (with AI assistance)
+// Version: 2.0.0
+
+class Windows11Portfolio {
+  constructor() {
+    // Window Management
+    this.windows = new Map()
+    this.zIndex = 200 // Aumentar z-index inicial
+    this.activeApp = null
+
+    // Drag & Drop
+    this.draggedWindow = null
+    this.dragOffset = { x: 0, y: 0 }
+
+    // UI State
+    this.isStartMenuOpen = false
+    this.isNotificationPanelOpen = false
+
+    // App-specific State
+    this.browserHistory = []
+    this.browserHistoryIndex = -1
+
+    // Settings & Data
+    this.settings = this.loadSettings()
+    this.bookmarks = this.loadBookmarks()
+
+    // Calculator State
+    this.calc = {
+      display: "0",
+      operator: null,
+      previousValue: null,
+      waitingForOperand: false,
+      history: "",
+    }
+
+    // Minesweeper State
+    this.minesweeper = {
+      board: [],
+      rows: 9,
+      cols: 9,
+      mines: 10,
+      gameStarted: false,
+      gameOver: false,
+      gameWon: false,
+      timer: 0,
+      timerInterval: null,
+      flagsUsed: 0,
+    }
+
+    // Shooter Game State
+    this.shooter = {
+      player: { x: 50, y: 360, health: 100 },
+      enemies: [],
+      bullets: [],
+      score: 0,
+      gameRunning: false,
+      gameLoop: null,
+      keys: {},
+      enemySpawnTimer: 0,
+      canvas: null,
+      ctx: null
+    }
+
+    this.init()
+  }
+
+  // 1. INITIALIZATION
+  //==================================================
+  init() {
+    this.setupEventListeners()
+    this.applySettings()
+    this.updateClock()
+    this.showWelcomeNotification()
+    this.detectSystemSpecs()
+    this.updateBookmarksList()
+    setInterval(() => this.updateClock(), 1000)
+  }
+
+  // 2. EVENT HANDLING SETUP
+  //==================================================
+  setupEventListeners() {
+    // --- App Launchers ---
+    document.querySelectorAll(".desktop-icon, .start-app").forEach((icon) => {
+      const appId = icon.dataset.app
+      icon.addEventListener("click", () => {
+        this.openWindow(appId)
+        if (icon.classList.contains("start-app")) this.closeStartMenu()
+      })
+    })
+
+    // --- Taskbar and Panels ---
+    document.getElementById("startButton").addEventListener("click", () => this.toggleStartMenu())
+    document.getElementById("notificationIcon").addEventListener("click", () => this.toggleNotificationPanel())
+    document.querySelector(".clear-notifications").addEventListener("click", () => this.clearNotifications())
+
+    // --- Global Click Listener for closing menus ---
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".start-menu") && !e.target.closest(".start-button")) this.closeStartMenu()
+      if (!e.target.closest(".notification-panel") && !e.target.closest(".notification-icon"))
+        this.closeNotificationPanel()
+      if (!e.target.closest(".power-menu-overlay") && !e.target.closest(".power-button")) this.closePowerMenu()
+    })
+
+    // --- Window Interaction (Delegated) ---
+    document.addEventListener("mousedown", (e) => {
+      const windowEl = e.target.closest(".window")
+      if (windowEl) {
+        this.focusWindow(windowEl.dataset.app)
+        if (e.target.closest(".window-header") && !e.target.closest(".control-btn")) {
+          this.startDragging(windowEl, e)
+        }
+      }
+    })
+
+    document.addEventListener("click", (e) => {
+      const controlBtn = e.target.closest(".control-btn")
+      if (controlBtn) {
+        const windowEl = controlBtn.closest(".window")
+        const appId = windowEl.dataset.app
+        if (controlBtn.classList.contains("close")) this.closeWindow(appId)
+        else if (controlBtn.classList.contains("minimize")) this.minimizeWindow(appId)
+        else if (controlBtn.classList.contains("maximize")) this.maximizeWindow(appId)
+      }
+    })
+
+    document.addEventListener("mousemove", (e) => this.dragWindow(e))
+    document.addEventListener("mouseup", () => this.stopDragging())
+
+    // --- App-Specific Event Listeners ---
+    this.setupCalculatorListeners()
+    this.setupNotepadListeners()
+    this.setupBrowserListeners()
+    this.setupSettingsListeners()
+
+    // --- Other Listeners ---
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => this.filterProjects(e.currentTarget.dataset.filter))
+    })
+    document.getElementById("startMenuSearch").addEventListener("input", (e) => this.searchStartMenu(e.target.value))
+    document.getElementById("contactForm")?.addEventListener("submit", (e) => this.handleContactForm(e))
+    document.addEventListener("keydown", (e) => this.handleKeyboardShortcuts(e))
+  }
+
+  // 3. WINDOW MANAGEMENT
+  //==================================================
+  openWindow(appId) {
+    if (!appId) return
+
+    if (this.windows.has(appId)) {
+      this.focusWindow(appId)
+      return
+    }
+
+    const windowElement = document.getElementById(`${appId}-window`)
+    if (!windowElement) return
+
+    const { x, y, width, height } = this.getNewWindowPosition()
+    windowElement.style.left = `${x}px`
+    windowElement.style.top = `${y}px`
+    windowElement.style.width = `${width}px`
+    windowElement.style.height = `${height}px`
+
+    this.windows.set(appId, {
+      element: windowElement,
+      isMinimized: false,
+      isMaximized: false,
+      lastPos: { x, y },
+      lastSize: { width, height },
+    })
+
+    windowElement.classList.add("active")
+    this.addToTaskbar(appId)
+    this.focusWindow(appId)
+
+    // Run app-specific init logic
+    if (this[appId + "Init"]) this[appId + "Init"]()
+  }
+
+  closeWindow(appId) {
+    const win = this.windows.get(appId)
+    if (!win) return
+    
+    if (appId === 'shooter') {
+      this.stopShooterGame()
+    }
+    
+    win.element.classList.remove("active")
+    this.windows.delete(appId)
+    this.removeFromTaskbar(appId)
+    if (this.activeApp === appId) this.activeApp = null
+  }
+
+  minimizeWindow(appId) {
+    const win = this.windows.get(appId)
+    if (!win) return
+    win.isMinimized = true
+    win.element.classList.add("minimized")
+    this.updateTaskbar()
+  }
+
+  maximizeWindow(appId) {
+    const win = this.windows.get(appId)
+    if (!win) return
+    if (win.isMaximized) {
+      win.element.classList.remove("maximized")
+      win.element.style.left = `${win.lastPos.x}px`
+      win.element.style.top = `${win.lastPos.y}px`
+      win.element.style.width = `${win.lastSize.width}px`
+      win.element.style.height = `${win.lastSize.height}px`
+    } else {
+      win.lastPos = { x: win.element.offsetLeft, y: win.element.offsetTop }
+      win.lastSize = { width: win.element.offsetWidth, height: win.element.offsetHeight }
+      win.element.classList.add("maximized")
+    }
+    win.isMaximized = !win.isMaximized
+  }
+
+  focusWindow(appId) {
+    if (!this.windows.has(appId) || this.activeApp === appId) return
+
+    this.activeApp = appId
+    const win = this.windows.get(appId)
+    if (win.isMinimized) {
+      win.isMinimized = false
+      win.element.classList.remove("minimized")
+    }
+    // Usar z-index mais alto que os ícones do desktop
+    win.element.style.zIndex = Math.max(200, ++this.zIndex)
+    this.updateTaskbar()
+    
+    // Start shooter game if it's the shooter app
+    if (appId === 'shooter') {
+      setTimeout(() => this.startShooterGame(), 100)
+    } else {
+      this.stopShooterGame()
+    }
+  }
+
+  getNewWindowPosition() {
+    const count = this.windows.size
+    const isMobile = window.innerWidth <= 768
+    const width = isMobile ? Math.min(window.innerWidth - 20, 400) : Math.min(900, window.innerWidth - 100)
+    const height = isMobile ? Math.min(window.innerHeight - 100, 600) : Math.min(700, window.innerHeight - 150)
+    const x = Math.min(100 + count * 40, window.innerWidth - width - 20)
+    const y = Math.min(80 + count * 40, window.innerHeight - height - 60)
+    return { x, y, width, height }
+  }
+
+  startDragging(windowEl, e) {
+    const win = this.windows.get(windowEl.dataset.app)
+    if (!win || win.isMaximized) return
+    this.draggedWindow = windowEl
+    const rect = windowEl.getBoundingClientRect()
+    this.dragOffset = { x: e.clientX - rect.left, y: e.clientY - rect.top }
+    document.body.style.cursor = "move"
+  }
+
+  dragWindow(e) {
+    if (!this.draggedWindow) return
+    this.draggedWindow.style.left = `${e.clientX - this.dragOffset.x}px`
+    this.draggedWindow.style.top = `${e.clientY - this.dragOffset.y}px`
+  }
+
+  stopDragging() {
+    if (this.draggedWindow) {
+      const win = this.windows.get(this.draggedWindow.dataset.app)
+      if (win) win.lastPos = { x: this.draggedWindow.offsetLeft, y: this.draggedWindow.offsetTop }
+      this.draggedWindow = null
+      document.body.style.cursor = ""
+    }
+  }
+
+  handleKeyboardShortcuts(e) {
+    if (e.key === "Escape") {
+      this.closeStartMenu()
+      this.closeNotificationPanel()
+      this.closePowerMenu()
+    }
+  }
+
+  // 4. UI & TASKBAR
+  //==================================================
+  addToTaskbar(appId) {
+    const runningApps = document.getElementById("runningApps")
+    if (runningApps.querySelector(`[data-app="${appId}"]`)) return
+    const appButton = document.createElement("button")
+    appButton.className = "taskbar-app"
+    appButton.dataset.app = appId
+    const iconEl = document.querySelector(`.desktop-icon[data-app="${appId}"] i`)
+    appButton.innerHTML = iconEl ? iconEl.outerHTML : `<i class="fas fa-window-maximize"></i>`
+    appButton.addEventListener("click", () => this.focusWindow(appId))
+    runningApps.appendChild(appButton)
+  }
+
+  removeFromTaskbar(appId) {
+    const appButton = document.querySelector(`.taskbar-app[data-app="${appId}"]`)
+    if (appButton) appButton.remove()
+  }
+
+  updateTaskbar() {
+    document.querySelectorAll(".taskbar-app").forEach((btn) => {
+      const appId = btn.dataset.app
+      const win = this.windows.get(appId)
+      const isActive = appId === this.activeApp && win && !win.isMinimized
+      btn.classList.toggle("active", isActive)
+    })
+  }
+
+  toggleStartMenu() {
+    this.isStartMenuOpen = !this.isStartMenuOpen
+    document.getElementById("startMenu").classList.toggle("active", this.isStartMenuOpen)
+    document.getElementById("startButton").classList.toggle("active", this.isStartMenuOpen)
+  }
+
+  closeStartMenu() {
+    if (this.isStartMenuOpen) this.toggleStartMenu()
+  }
+
+  toggleNotificationPanel() {
+    this.isNotificationPanelOpen = !this.isNotificationPanelOpen
+    document.getElementById("notificationPanel").classList.toggle("active", this.isNotificationPanelOpen)
+  }
+
+  closeNotificationPanel() {
+    if (this.isNotificationPanelOpen) this.toggleNotificationPanel()
+  }
+
+  updateClock() {
+    const now = new Date()
+    document.querySelector("#clock .time").textContent = now.toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit",
+    })
+    document.querySelector("#clock .date").textContent = now.toLocaleDateString("pt-BR", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    })
+  }
+
+  // 5. POWER MANAGEMENT - Fixed
+  //==================================================
+  showPowerMenu() {
+    const overlay = document.getElementById("power-menu-overlay")
+    if (overlay) {
+      overlay.classList.add("active")
+      overlay.style.display = "flex"
+    }
+  }
+
+  closePowerMenu() {
+    const overlay = document.getElementById("power-menu-overlay")
+    if (overlay) {
+      overlay.classList.remove("active")
+      overlay.style.display = "none"
+    }
+  }
+
+  // Adicionar método para mostrar menu de energia como janela
+  showPowerMenuWindow() {
+    const powerWindow = document.getElementById('power-menu-window')
+    if (powerWindow) {
+      powerWindow.classList.add('active')
+    }
+  }
+
+  closePowerMenuWindow() {
+    const powerWindow = document.getElementById('power-menu-window')
+    if (powerWindow) {
+      powerWindow.classList.remove('active')
+    }
+  }
+
+  // 6. MINESWEEPER GAME
+  //==================================================
+  minesweeperInit() {
+    this.newMinesweeperGame()
+  }
+
+  newMinesweeperGame() {
+    const difficulty = document.getElementById("difficulty").value
+
+    switch (difficulty) {
+      case "easy":
+        this.minesweeper.rows = 9
+        this.minesweeper.cols = 9
+        this.minesweeper.mines = 10
+        break
+      case "medium":
+        this.minesweeper.rows = 16
+        this.minesweeper.cols = 16
+        this.minesweeper.mines = 40
+        break
+      case "hard":
+        this.minesweeper.rows = 16
+        this.minesweeper.cols = 30
+        this.minesweeper.mines = 99
+        break
+    }
+
+    this.minesweeper.gameStarted = false
+    this.minesweeper.gameOver = false
+    this.minesweeper.gameWon = false
+    this.minesweeper.timer = 0
+    this.minesweeper.flagsUsed = 0
+
+    if (this.minesweeper.timerInterval) {
+      clearInterval(this.minesweeper.timerInterval)
+    }
+
+    this.createMinesweeperBoard()
+    this.updateMinesweeperDisplay()
+    document.getElementById("gameStatus").className = "fas fa-smile"
+  }
+
+  createMinesweeperBoard() {
+    const board = document.getElementById("gameBoard")
+    board.innerHTML = ""
+    board.style.gridTemplateColumns = `repeat(${this.minesweeper.cols}, 1fr)`
+
+    this.minesweeper.board = []
+
+    for (let row = 0; row < this.minesweeper.rows; row++) {
+      this.minesweeper.board[row] = []
+      for (let col = 0; col < this.minesweeper.cols; col++) {
+        const cell = {
+          isMine: false,
+          isRevealed: false,
+          isFlagged: false,
+          neighborMines: 0,
+        }
+
+        this.minesweeper.board[row][col] = cell
+
+        const cellElement = document.createElement("div")
+        cellElement.className = "mine-cell"
+        cellElement.dataset.row = row
+        cellElement.dataset.col = col
+
+        cellElement.addEventListener("click", (e) => this.handleCellClick(e))
+        cellElement.addEventListener("contextmenu", (e) => this.handleCellRightClick(e))
+
+        board.appendChild(cellElement)
+      }
+    }
+  }
+
+  placeMines(excludeRow, excludeCol) {
+    let minesPlaced = 0
+
+    while (minesPlaced < this.minesweeper.mines) {
+      const row = Math.floor(Math.random() * this.minesweeper.rows)
+      const col = Math.floor(Math.random() * this.minesweeper.cols)
+
+      if (!this.minesweeper.board[row][col].isMine && !(row === excludeRow && col === excludeCol)) {
+        this.minesweeper.board[row][col].isMine = true
+        minesPlaced++
+      }
+    }
+
+    // Calculate neighbor mines
+    for (let row = 0; row < this.minesweeper.rows; row++) {
+      for (let col = 0; col < this.minesweeper.cols; col++) {
+        if (!this.minesweeper.board[row][col].isMine) {
+          this.minesweeper.board[row][col].neighborMines = this.countNeighborMines(row, col)
+        }
+      }
+    }
+  }
+
+  countNeighborMines(row, col) {
+    let count = 0
+    for (let r = row - 1; r <= row + 1; r++) {
+      for (let c = col - 1; c <= col + 1; c++) {
+        if (
+          r >= 0 &&
+          r < this.minesweeper.rows &&
+          c >= 0 &&
+          c < this.minesweeper.cols &&
+          this.minesweeper.board[r][c].isMine
+        ) {
+          count++
+        }
+      }
+    }
+    return count
+  }
+
+  handleCellClick(e) {
+    if (this.minesweeper.gameOver) return
+
+    const row = Number.parseInt(e.target.dataset.row)
+    const col = Number.parseInt(e.target.dataset.col)
+    const cell = this.minesweeper.board[row][col]
+
+    if (cell.isFlagged || cell.isRevealed) return
+
+    if (!this.minesweeper.gameStarted) {
+      this.placeMines(row, col)
+      this.minesweeper.gameStarted = true
+      this.startTimer()
+    }
+
+    this.revealCell(row, col)
+    this.checkWinCondition()
+  }
+
+  handleCellRightClick(e) {
+    e.preventDefault()
+    if (this.minesweeper.gameOver) return
+
+    const row = Number.parseInt(e.target.dataset.row)
+    const col = Number.parseInt(e.target.dataset.col)
+    const cell = this.minesweeper.board[row][col]
+
+    if (cell.isRevealed) return
+
+    if (cell.isFlagged) {
+      cell.isFlagged = false
+      this.minesweeper.flagsUsed--
+      e.target.textContent = ""
+      e.target.classList.remove("flagged")
+    } else {
+      cell.isFlagged = true
+      this.minesweeper.flagsUsed++
+      e.target.textContent = "🚩"
+      e.target.classList.add("flagged")
+    }
+
+    this.updateMinesweeperDisplay()
+  }
+
+  revealCell(row, col) {
+    const cell = this.minesweeper.board[row][col]
+    if (cell.isRevealed || cell.isFlagged) return
+
+    cell.isRevealed = true
+    const cellElement = document.querySelector(`[data-row="${row}"][data-col="${col}"]`)
+    cellElement.classList.add("revealed")
+
+    if (cell.isMine) {
+      cellElement.textContent = "💣"
+      cellElement.classList.add("mine")
+      this.gameOver(false)
+      return
+    }
+
+    if (cell.neighborMines > 0) {
+      cellElement.textContent = cell.neighborMines
+      cellElement.classList.add(`number-${cell.neighborMines}`)
+    } else {
+      // Reveal adjacent cells if no neighboring mines
+      for (let r = row - 1; r <= row + 1; r++) {
+        for (let c = col - 1; c <= col + 1; c++) {
+          if (r >= 0 && r < this.minesweeper.rows && c >= 0 && c < this.minesweeper.cols) {
+            this.revealCell(r, c)
+          }
+        }
+      }
+    }
+  }
+
+  checkWinCondition() {
+    let revealedCells = 0
+    const totalCells = this.minesweeper.rows * this.minesweeper.cols
+
+    for (let row = 0; row < this.minesweeper.rows; row++) {
+      for (let col = 0; col < this.minesweeper.cols; col++) {
+        if (this.minesweeper.board[row][col].isRevealed) {
+          revealedCells++
+        }
+      }
+    }
+
+    if (revealedCells === totalCells - this.minesweeper.mines) {
+      this.gameOver(true)
+    }
+  }
+
+  gameOver(won) {
+    this.minesweeper.gameOver = true
+    this.minesweeper.gameWon = won
+
+    if (this.minesweeper.timerInterval) {
+      clearInterval(this.minesweeper.timerInterval)
+    }
+
+    const gameStatus = document.getElementById("gameStatus")
+    if (won) {
+      gameStatus.className = "fas fa-grin-stars"
+      this.addNotification({
+        title: "Campo Minado",
+        message: `Parabéns! Você venceu em ${this.minesweeper.timer} segundos!`,
+        type: "success",
+      })
+    } else {
+      gameStatus.className = "fas fa-dizzy"
+      // Reveal all mines
+      for (let row = 0; row < this.minesweeper.rows; row++) {
+        for (let col = 0; col < this.minesweeper.cols; col++) {
+          const cell = this.minesweeper.board[row][col]
+          if (cell.isMine && !cell.isFlagged) {
+            const cellElement = document.querySelector(`[data-row="${row}"][data-col="${col}"]`)
+            cellElement.textContent = "💣"
+            cellElement.classList.add("mine")
+          }
+        }
+      }
+    }
+  }
+
+  startTimer() {
+    this.minesweeper.timerInterval = setInterval(() => {
+      this.minesweeper.timer++
+      document.getElementById("timer").textContent = this.minesweeper.timer.toString().padStart(3, "0")
+    }, 1000)
+  }
+
+  updateMinesweeperDisplay() {
+    const remainingMines = this.minesweeper.mines - this.minesweeper.flagsUsed
+    document.getElementById("mineCount").textContent = remainingMines
+    document.getElementById("timer").textContent = this.minesweeper.timer.toString().padStart(3, "0")
+  }
+
+  changeDifficulty() {
+    this.newMinesweeperGame()
+  }
+
+  // 7. APPS & FEATURES LOGIC
+  //==================================================
+
+  // --- Skills App ---
+  skillsInit() {
+    setTimeout(() => {
+      this.animateSkillBars()
+    }, 300)
+  }
+
+  animateSkillBars() {
+    document.querySelectorAll(".skill-progress").forEach((bar, i) => {
+      setTimeout(() => (bar.style.width = `${bar.dataset.width}%`), i * 50)
+    })
+  }
+
+  // --- Contact Form ---
+  handleContactForm(e) {
+    e.preventDefault()
+    const btn = e.target.querySelector('button[type="submit"]')
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...'
+    btn.disabled = true
+    setTimeout(() => {
+      alert("Mensagem enviada com sucesso! Entrarei em contato em breve.")
+      e.target.reset()
+      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Mensagem'
+      btn.disabled = false
+      this.addNotification({
+        title: "Mensagem Enviada",
+        message: "Sua mensagem foi enviada com sucesso!",
+        type: "success",
+      })
+    }, 1500)
+  }
+
+  // --- Notifications ---
+  addNotification({ title, message, type = "info" }) {
+    if (!this.settings.systemNotifications) return
+    const list = document.querySelector(".notifications-list")
+    const item = document.createElement("div")
+    item.className = "notification-item"
+    const icon = type === "success" ? "fa-check-circle" : "fa-info-circle"
+    item.innerHTML = `<div class="notification-icon"><i class="fas ${icon}"></i></div><div class="notification-content"><h4>${title}</h4><p>${message}</p><span class="notification-time">${new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</span></div>`
+    list.prepend(item)
+    if (list.children.length > 5) list.lastChild.remove()
+  }
+
+  clearNotifications() {
+    document.querySelector(".notifications-list").innerHTML = ""
+  }
+  showWelcomeNotification() {
+    setTimeout(
+      () => this.addNotification({ title: "Bem-vindo ao meu Portfolio!", message: "Clique nos ícones para explorar." }),
+      1000,
+    )
+  }
+
+  // --- Projects App ---
+  filterProjects(filter) {
+    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b.dataset.filter === filter))
+    document.querySelectorAll(".project-card").forEach((p) => {
+      p.style.display = filter === "all" || p.dataset.category === filter ? "flex" : "none"
+    })
+  }
+
+  // --- Search ---
+  searchStartMenu(query) {
+    const q = query.toLowerCase()
+    document.querySelectorAll(".start-app").forEach((app) => {
+      const name = app.querySelector("span").textContent.toLowerCase()
+      app.style.display = name.includes(q) ? "flex" : "none"
+    })
+    document.querySelectorAll(".app-category").forEach((cat) => {
+      cat.style.display = cat.querySelectorAll('.start-app[style*="flex"]').length > 0 ? "block" : "none"
+    })
+  }
+
+  // 8. APP-SPECIFIC EVENT LISTENERS SETUP
+  //==================================================
+
+  // --- Calculator ---
+  setupCalculatorListeners() {
+    document.querySelectorAll(".calc-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.textContent
+        if (btn.classList.contains("number")) this.calcInputNumber(val)
+        else if (btn.classList.contains("operator"))
+          this.calcInputOperator(btn.textContent === "×" ? "*" : btn.textContent === "÷" ? "/" : val)
+        else if (val === "=") this.calcCalculate()
+        else if (val === "C") this.calcClear()
+        else if (val === "CE") this.calcClearEntry()
+        else if (val === "⌫") this.calcBackspace()
+        else if (val === ".") this.calcInputDecimal()
+      })
+    })
+  }
+
+  // --- Notepad ---
+  setupNotepadListeners() {
+    const editor = document.getElementById("notepadEditor")
+    if (editor) {
+      editor.addEventListener("input", () => this.notepadUpdateStats())
+      this.notepadUpdateStats() // Initial call
+    }
+
+    const newBtn = document.querySelector(".notepad-toolbar .fa-file")
+    const saveBtn = document.querySelector(".notepad-toolbar .fa-save")
+    const openBtn = document.querySelector(".notepad-toolbar .fa-folder-open")
+    const fontSelect = document.querySelector(".font-select")
+    const boldBtn = document.querySelector(".notepad-toolbar .fa-bold")
+    const italicBtn = document.querySelector(".notepad-toolbar .fa-italic")
+
+    if (newBtn && newBtn.parentElement) {
+      newBtn.parentElement.addEventListener("click", () => this.notepadNew())
+    }
+    if (saveBtn && saveBtn.parentElement) {
+      saveBtn.parentElement.addEventListener("click", () => this.notepadSave())
+    }
+    if (openBtn && openBtn.parentElement) {
+      openBtn.parentElement.addEventListener("click", () => this.notepadOpen())
+    }
+    if (fontSelect) {
+      fontSelect.addEventListener("change", (e) => this.notepadChangeFontSize(e.target.value))
+    }
+    if (boldBtn && boldBtn.parentElement) {
+      boldBtn.parentElement.addEventListener("click", () => this.notepadToggleBold())
+    }
+    if (italicBtn && italicBtn.parentElement) {
+      italicBtn.parentElement.addEventListener("click", () => this.notepadToggleItalic())
+    }
+  }
+
+  // --- Browser ---
+  setupBrowserListeners() {
+    const backBtn = document.getElementById("backBtn")
+    const forwardBtn = document.getElementById("forwardBtn")
+    const goBtn = document.querySelector(".go-btn")
+    const addressBar = document.getElementById("addressBar")
+    const bookmarkBtn = document.querySelector(".browser-actions .fa-bookmark")
+    const listBtn = document.querySelector(".browser-actions .fa-list")
+
+    if (backBtn) backBtn.addEventListener("click", () => this.browserBack())
+    if (forwardBtn) forwardBtn.addEventListener("click", () => this.browserForward())
+    if (goBtn) goBtn.addEventListener("click", () => this.browserNavigate())
+    if (addressBar) {
+      addressBar.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") this.browserNavigate()
+      })
+    }
+    if (bookmarkBtn && bookmarkBtn.parentElement) {
+      bookmarkBtn.parentElement.addEventListener("click", () => this.addBookmark())
+    }
+    if (listBtn && listBtn.parentElement) {
+      listBtn.parentElement.addEventListener("click", () => this.showBookmarks())
+    }
+
+    document.querySelectorAll(".quick-link").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault()
+        const onclickAttr = link.getAttribute("onclick")
+        if (onclickAttr) {
+          const match = onclickAttr.match(/'([^']+)'/)
+          if (match) {
+            this.browserNavigate(match[1])
+          }
+        }
+      })
+    })
+  }
+
+  // --- Settings ---
+  setupSettingsListeners() {
+    document
+      .querySelectorAll(".settings-nav .nav-item")
+      .forEach((item) =>
+        item.addEventListener("click", (e) => this.showSettingsSection(e.currentTarget.dataset.section)),
+      )
+    document
+      .querySelectorAll(".theme-option")
+      .forEach((opt) => opt.addEventListener("click", (e) => this.changeTheme(e.currentTarget.dataset.theme)))
+    document
+      .querySelectorAll(".wallpaper-option")
+      .forEach((opt) => opt.addEventListener("click", (e) => this.changeWallpaper(e.currentTarget.dataset.wallpaper)))
+
+    const transparencySlider = document.getElementById("transparencySlider")
+    const iconSizeSlider = document.getElementById("iconSizeSlider")
+    const animationsToggle = document.getElementById("animationsToggle")
+    const autoHideTaskbar = document.getElementById("autoHideTaskbar")
+    const reduceAnimations = document.getElementById("reduceAnimations")
+    const highContrast = document.getElementById("highContrast")
+    const systemNotifications = document.getElementById("systemNotifications")
+    const wallpaperUpload = document.getElementById("wallpaperUpload")
+    const resetBtn = document.querySelector(".btn-danger")
+
+    if (transparencySlider) {
+      transparencySlider.addEventListener("input", (e) => this.changeTransparency(e.target.value))
+    }
+    if (iconSizeSlider) {
+      iconSizeSlider.addEventListener("input", (e) => this.changeIconSize(e.target.value))
+    }
+    if (animationsToggle) {
+      animationsToggle.addEventListener("change", (e) => this.toggleSetting("animations", e.target.checked))
+    }
+    if (autoHideTaskbar) {
+      autoHideTaskbar.addEventListener("change", (e) => this.toggleSetting("autoHideTaskbar", e.target.checked))
+    }
+    if (reduceAnimations) {
+      reduceAnimations.addEventListener("change", (e) => this.toggleSetting("reduceAnimations", e.target.checked))
+    }
+    if (highContrast) {
+      highContrast.addEventListener("change", (e) => this.toggleSetting("highContrast", e.target.checked))
+    }
+    if (systemNotifications) {
+      systemNotifications.addEventListener("change", (e) => this.toggleSetting("systemNotifications", e.target.checked))
+    }
+    if (wallpaperUpload) {
+      wallpaperUpload.addEventListener("change", (e) => this.uploadWallpaper(e.target))
+    }
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => this.resetAllSettings())
+    }
+  }
+
+  // 9. APP LOGIC IMPLEMENTATION
+  //==================================================
+
+  // --- Calculator Logic ---
+  calcUpdateDisplay() {
+    const display = document.getElementById("calcDisplay")
+    const history = document.getElementById("calcHistory")
+    if (display)
+      display.textContent =
+        this.calc.display.length > 12 ? Number.parseFloat(this.calc.display).toExponential(5) : this.calc.display
+    if (history) history.textContent = this.calc.history
+  }
+  calcInputNumber(num) {
+    if (this.calc.waitingForOperand) {
+      this.calc.display = num
+      this.calc.waitingForOperand = false
+    } else {
+      this.calc.display = this.calc.display === "0" ? num : this.calc.display + num
+    }
+    this.calcUpdateDisplay()
+  }
+  calcInputOperator(op) {
+    const val = Number.parseFloat(this.calc.display)
+    if (this.calc.previousValue === null) this.calc.previousValue = val
+    else if (this.calc.operator) {
+      const result = { "+": (a, b) => a + b, "-": (a, b) => a - b, "*": (a, b) => a * b, "/": (a, b) => a / b }[
+        this.calc.operator
+      ](this.calc.previousValue, val)
+      this.calc.display = String(result)
+      this.calc.previousValue = result
+    }
+    this.calc.waitingForOperand = true
+    this.calc.operator = op
+    this.calc.history = `${this.calc.previousValue} ${op}`
+    this.calcUpdateDisplay()
+  }
+  calcCalculate() {
+    if (this.calc.previousValue === null || !this.calc.operator) return
+    const val = Number.parseFloat(this.calc.display)
+    const result = { "+": (a, b) => a + b, "-": (a, b) => a - b, "*": (a, b) => a * b, "/": (a, b) => a / b }[
+      this.calc.operator
+    ](this.calc.previousValue, val)
+    this.calc.history = `${this.calc.previousValue} ${this.calc.operator} ${val} =`
+    this.calc.display = String(result)
+    this.calc.previousValue = null
+    this.calc.operator = null
+    this.calcUpdateDisplay()
+  }
+  calcClear() {
+    this.calc = { display: "0", operator: null, previousValue: null, waitingForOperand: false, history: "" }
+    this.calcUpdateDisplay()
+  }
+  calcClearEntry() {
+    this.calc.display = "0"
+    this.calcUpdateDisplay()
+  }
+  calcBackspace() {
+    this.calc.display = this.calc.display.slice(0, -1) || "0"
+    this.calcUpdateDisplay()
+  }
+  calcInputDecimal() {
+    if (!this.calc.display.includes(".")) this.calc.display += "."
+    this.calcUpdateDisplay()
+  }
+
+  // --- Notepad Logic ---
+  notepadUpdateStats() {
+    const editor = document.getElementById("notepadEditor")
+    if (!editor) return
+    const content = editor.value
+    const words = content.trim().split(/\s+/).filter(Boolean).length
+    document.getElementById("wordCount").textContent = `Palavras: ${words}`
+    document.getElementById("charCount").textContent = `Caracteres: ${content.length}`
+    document.getElementById("lineCount").textContent = `Linhas: ${content.split("\n").length}`
+  }
+  notepadNew() {
+    if (confirm("Deseja criar uma nova nota?")) {
+      document.getElementById("notepadEditor").value = ""
+      this.notepadUpdateStats()
+    }
+  }
+  notepadSave() {
+    const blob = new Blob([document.getElementById("notepadEditor").value], { type: "text/plain" })
+    const a = document.createElement("a")
+    a.href = URL.createObjectURL(blob)
+    a.download = "nota.txt"
+    a.click()
+    URL.revokeObjectURL(a.href)
+  }
+  notepadOpen() {
+    const input = document.createElement("input")
+    input.type = "file"
+    input.accept = ".txt"
+    input.onchange = (e) => {
+      const file = e.target.files[0]
+      if (file) {
+        const reader = new FileReader()
+        reader.onload = (e) => {
+          document.getElementById("notepadEditor").value = e.target.result
+          this.notepadUpdateStats()
+        }
+        reader.readAsText(file)
+      }
+    }
+    input.click()
+  }
+  notepadChangeFontSize(size) {
+    document.getElementById("notepadEditor").style.fontSize = `${size}px`
+  }
+  notepadToggleBold() {
+    const editor = document.getElementById("notepadEditor")
+    editor.style.fontWeight = editor.style.fontWeight === "bold" ? "normal" : "bold"
+  }
+  notepadToggleItalic() {
+    const editor = document.getElementById("notepadEditor")
+    editor.style.fontStyle = editor.style.fontStyle === "italic" ? "normal" : "italic"
+  }
+
+  // --- Browser Logic ---
+  browserNavigate(url, addToHistory = true) {
+    const addressBar = document.getElementById("addressBar")
+    const targetUrl = url || addressBar.value
+    if (!targetUrl) return
+    addressBar.value = targetUrl
+
+    const loading = document.getElementById("loadingScreen")
+    const home = document.querySelector(".browser-home")
+    const iframe = document.getElementById("browserIframe")
+
+    loading.style.display = "flex"
+    home.style.display = "none"
+    iframe.style.display = "none"
+
+    setTimeout(() => {
+      loading.style.display = "none"
+      const isValidUrl = targetUrl.startsWith("http")
+      iframe.style.display = isValidUrl ? "block" : "none"
+      home.style.display = isValidUrl ? "none" : "block"
+      if (isValidUrl) {
+        // Use a CORS proxy to prevent X-Frame-Options issues
+        iframe.src = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`
+        if (addToHistory) {
+          this.browserHistory.push(targetUrl)
+          this.browserHistoryIndex = this.browserHistory.length - 1
+        }
+      }
+      this.updateBrowserNavigation()
+    }, 1000)
+  }
+  browserBack() {
+    if (this.browserHistoryIndex > 0) {
+      this.browserHistoryIndex--
+      this.browserNavigate(this.browserHistory[this.browserHistoryIndex], false)
+    }
+  }
+  browserForward() {
+    if (this.browserHistoryIndex < this.browserHistory.length - 1) {
+      this.browserHistoryIndex++
+      this.browserNavigate(this.browserHistory[this.browserHistoryIndex], false)
+    }
+  }
+  updateBrowserNavigation() {
+    document.getElementById("backBtn").disabled = this.browserHistoryIndex <= 0
+    document.getElementById("forwardBtn").disabled = this.browserHistoryIndex >= this.browserHistory.length - 1
+  }
+  browserInit() {
+    this.browserNavigate("https://google.com", true)
+  }
+
+  // --- Bookmarks Logic ---
+  addBookmark() {
+    const url = document.getElementById("addressBar").value
+    const title = prompt("Nome do favorito:", url)
+    if (title && url) {
+      this.bookmarks.push({ title, url })
+      this.saveBookmarks()
+      this.updateBookmarksList()
+    }
+  }
+  showBookmarks() {
+    document.getElementById("bookmarksSection").scrollIntoView({ behavior: "smooth" })
+  }
+  updateBookmarksList() {
+    const list = document.getElementById("bookmarksList")
+    list.innerHTML = this.bookmarks
+      .map(
+        (b, i) => `
+          <div class="bookmark-item" data-url="${b.url}" data-index="${i}">
+              <i class="fas fa-bookmark"></i>
+              <span>${b.title}</span>
+              <button>×</button>
+          </div>`,
+      )
+      .join("")
+    list.querySelectorAll(".bookmark-item").forEach((item) => {
+      item.querySelector("span").addEventListener("click", () => this.browserNavigate(item.dataset.url))
+      item.querySelector("button").addEventListener("click", () => {
+        this.bookmarks.splice(Number.parseInt(item.dataset.index), 1)
+        this.saveBookmarks()
+        this.updateBookmarksList()
+      })
+    })
+  }
+
+  // 10. SETTINGS & DATA PERSISTENCE
+  //==================================================
+  loadSettings() {
+    const defaults = {
+      theme: "dark", // Changed from "default" to "dark"
+      transparency: 95,
+      wallpaper: "default",
+      customWallpaper: null,
+      animations: true,
+      systemNotifications: true,
+      iconSize: 32,
+      autoHideTaskbar: false,
+      reduceAnimations: false,
+      highContrast: false,
+    }
+    try {
+      const saved = localStorage.getItem("portfolio-settings")
+      return saved ? { ...defaults, ...JSON.parse(saved) } : defaults
+    } catch (e) {
+      return defaults
+    }
+  }
+  saveSettings() {
+    localStorage.setItem("portfolio-settings", JSON.stringify(this.settings))
+  }
+
+  loadBookmarks() {
+    try {
+      return (
+        JSON.parse(localStorage.getItem("portfolio-bookmarks")) || [
+          { title: "Meu Portfolio", url: "https://google.com" },
+        ]
+      )
+    } catch (e) {
+      return [{ title: "Meu Portfolio", url: "https://google.com" }]
+    }
+  }
+  saveBookmarks() {
+    localStorage.setItem("portfolio-bookmarks", JSON.stringify(this.bookmarks))
+  }
+
+  applySettings() {
+    // Apply theme classes
+    document.body.className = ""
+    if (this.settings.theme === "light") {
+      document.body.classList.add("theme-light")
+    } else if (this.settings.theme === "purple") {
+      document.body.classList.add("theme-purple")
+    } else if (this.settings.theme === "green") {
+      document.body.classList.add("theme-green")
+    }
+    // Default is dark theme (no class needed)
+
+    document.documentElement.style.setProperty("--glass-bg", `rgba(45, 45, 48, ${this.settings.transparency / 100})`)
+    this.setWallpaper()
+    document.getElementById("taskbar").classList.toggle("auto-hide", this.settings.autoHideTaskbar)
+    document.body.classList.toggle(
+      "reduce-animations",
+      this.settings.animations === false || this.settings.reduceAnimations,
+    )
+    document.body.classList.toggle("high-contrast", this.settings.highContrast)
+    document.documentElement.style.setProperty("--icon-size", `${this.settings.iconSize}px`)
+  }
+
+  setWallpaper() {
+    let bg = ""
+    switch (this.settings.wallpaper) {
+      case "gradient1":
+        bg = "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
+        break
+      case "gradient2":
+        bg = "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)"
+        break
+      case "gradient3":
+        bg = "linear-gradient(135deg, #d299c2 0%, #fef9d7 100%)"
+        break
+      case "solid":
+        bg = "#2c3e50"
+        break
+      case "custom":
+        bg = this.settings.customWallpaper
+          ? `url(${this.settings.customWallpaper})`
+          : `url('https://images6.alphacoders.com/115/thumb-1920-1152265.jpg')`
+        break
+      default:
+        bg = `url('https://images6.alphacoders.com/115/thumb-1920-1152265.jpg')`
+    }
+    document.body.style.background = bg
+    document.body.style.backgroundSize = "cover"
+    document.body.style.backgroundPosition = "center center"
+    document.body.style.backgroundRepeat = "no-repeat"
+    document.body.style.backgroundAttachment = "fixed"
+  }
+
+  showSettingsSection(sectionId) {
+    document.querySelectorAll(".settings-section").forEach((s) => s.classList.remove("active"))
+    document.getElementById(`${sectionId}-section`).classList.add("active")
+    document.querySelectorAll(".nav-item").forEach((i) => i.classList.remove("active"))
+    document.querySelector(`[data-section="${sectionId}"]`).classList.add("active")
+  }
+
+  changeTheme(theme) {
+    this.settings.theme = theme
+    this.saveSettings()
+    this.applySettings()
+    document.querySelectorAll(".theme-option").forEach((o) => o.classList.toggle("active", o.dataset.theme === theme))
+  }
+
+  changeWallpaper(wallpaper) {
+    this.settings.wallpaper = wallpaper
+    this.saveSettings()
+    this.applySettings()
+    document
+      .querySelectorAll(".wallpaper-option")
+      .forEach((o) => o.classList.toggle("active", o.dataset.wallpaper === wallpaper))
+    document.getElementById("customWallpaperSection").style.display = wallpaper === "custom" ? "block" : "none"
+  }
+
+  uploadWallpaper(input) {
+    const file = input.files[0]
+    if (file && file.type.startsWith("image/")) {
+      const reader = new FileReader()
+      reader.onload = (e) => {
+        this.settings.customWallpaper = e.target.result
+        this.changeWallpaper("custom") // This will save and apply
+      }
+      reader.readAsDataURL(file)
+    }
+  }
+
+  changeTransparency(value) {
+    this.settings.transparency = Number.parseInt(value)
+    this.saveSettings()
+    this.applySettings()
+    document.getElementById("transparencyValue").textContent = `${value}%`
+  }
+
+  changeIconSize(size) {
+    this.settings.iconSize = Number.parseInt(size)
+    this.saveSettings()
+    this.applySettings()
+    document.getElementById("iconSizeValue").textContent = `${size}px`
+  }
+
+  toggleSetting(key, value) {
+    this.settings[key] = value
+    this.saveSettings()
+    this.applySettings()
+  }
+
+  resetAllSettings() {
+    if (
+      confirm(
+        "Tem certeza que deseja restaurar todas as configurações para os valores padrão? A página será recarregada.",
+      )
+    ) {
+      localStorage.clear()
+      location.reload()
+    }
+  }
+
+  detectSystemSpecs() {
+    document.getElementById("processorInfo").textContent = navigator.hardwareConcurrency
+      ? `${navigator.hardwareConcurrency} cores`
+      : "Não disponível"
+    document.getElementById("memoryInfo").textContent = navigator.deviceMemory
+      ? `${navigator.deviceMemory} GB (aprox.)`
+      : "Não disponível"
+    document.getElementById("resolutionInfo").textContent = `${screen.width} x ${screen.height}`
+  }
+
+  // Adicionar inicialização do jogo de tiro
+  shooterInit() {
+    this.initShooterGame()
+  }
+
+  initShooterGame() {
+    const gameContainer = document.getElementById('shooter-game-container')
+    if (!gameContainer) return
+
+    // Reset game state
+    this.shooter = {
+      player: { x: 50, y: 360, health: 100 },
+      enemies: [],
+      bullets: [],
+      score: 0,
+      gameRunning: false,
+      gameLoop: null,
+      keys: {},
+      enemySpawnTimer: 0
+    }
+
+    // Setup canvas
+    const canvas = document.getElementById('shooter-canvas')
+    if (canvas) {
+      this.shooter.canvas = canvas
+      this.shooter.ctx = canvas.getContext('2d')
+      canvas.width = 800
+      canvas.height = 400
+    }
+
+    this.setupShooterControls()
+    this.updateShooterHUD()
+  }
+
+  setupShooterControls() {
+    // Keyboard controls
+    document.addEventListener('keydown', (e) => {
+      if (this.activeApp === 'shooter') {
+        this.shooter.keys[e.key.toLowerCase()] = true
+        if (e.key === ' ') {
+          e.preventDefault()
+          this.shooterFire()
+        }
+      }
+    })
+
+    document.addEventListener('keyup', (e) => {
+      if (this.activeApp === 'shooter') {
+        this.shooter.keys[e.key.toLowerCase()] = false
+      }
+    })
+
+    // Mouse controls
+    const canvas = document.getElementById('shooter-canvas')
+    if (canvas) {
+      canvas.addEventListener('click', (e) => {
+        if (this.activeApp === 'shooter') {
+          this.shooterFire()
+        }
+      })
+    }
+  }
+
+  startShooterGame() {
+    if (this.shooter.gameRunning) return
+    
+    this.shooter.gameRunning = true
+    this.shooter.gameLoop = setInterval(() => {
+      this.updateShooterGame()
+      this.renderShooterGame()
+    }, 1000/60) // 60 FPS
+  }
+
+  stopShooterGame() {
+    this.shooter.gameRunning = false
+    if (this.shooter.gameLoop) {
+      clearInterval(this.shooter.gameLoop)
+      this.shooter.gameLoop = null
+    }
+  }
+
+  updateShooterGame() {
+    if (!this.shooter.gameRunning) return
+
+    // Move player
+    if (this.shooter.keys['a'] || this.shooter.keys['arrowleft']) {
+      this.shooter.player.x = Math.max(0, this.shooter.player.x - 5)
+    }
+    if (this.shooter.keys['d'] || this.shooter.keys['arrowright']) {
+      this.shooter.player.x = Math.min(760, this.shooter.player.x + 5)
+    }
+    if (this.shooter.keys['w'] || this.shooter.keys['arrowup']) {
+      this.shooter.player.y = Math.max(0, this.shooter.player.y - 5)
+    }
+    if (this.shooter.keys['s'] || this.shooter.keys['arrowdown']) {
+      this.shooter.player.y = Math.min(360, this.shooter.player.y + 5)
+    }
+
+    // Spawn enemies
+    this.shooter.enemySpawnTimer++
+    if (this.shooter.enemySpawnTimer > 60) { // Every second
+      this.spawnEnemy()
+      this.shooter.enemySpawnTimer = 0
+    }
+
+    // Update bullets
+    this.shooter.bullets.forEach((bullet, index) => {
+      bullet.x += bullet.vx
+      bullet.y += bullet.vy
+      
+      // Remove bullets that are off screen
+      if (bullet.x < 0 || bullet.x > 800 || bullet.y < 0 || bullet.y > 400) {
+        this.shooter.bullets.splice(index, 1)
+      }
+    })
+
+    // Update enemies
+    this.shooter.enemies.forEach((enemy, index) => {
+      enemy.x -= 2 // Move left
+      
+      // Remove enemies that are off screen
+      if (enemy.x < -30) {
+        this.shooter.enemies.splice(index, 1)
+      }
+      
+      // Check collision with player
+      if (this.checkCollision(this.shooter.player, enemy)) {
+        this.shooter.player.health -= 10
+        this.shooter.enemies.splice(index, 1)
+        
+        if (this.shooter.player.health <= 0) {
+          this.gameOver()
+        }
+      }
+    })
+
+    // Check bullet-enemy collisions
+    this.shooter.bullets.forEach((bullet, bulletIndex) => {
+      this.shooter.enemies.forEach((enemy, enemyIndex) => {
+        if (this.checkCollision(bullet, enemy)) {
+          // Remove bullet and enemy
+          this.shooter.bullets.splice(bulletIndex, 1)
+          this.shooter.enemies.splice(enemyIndex, 1)
+          
+          // Add score
+          this.shooter.score += 10
+          
+          // Create explosion effect
+          this.createExplosion(enemy.x, enemy.y)
+        }
+      })
+    })
+
+    this.updateShooterHUD()
+  }
+
+  renderShooterGame() {
+    const ctx = this.shooter.ctx
+    if (!ctx) return
+
+    // Clear canvas
+    ctx.clearRect(0, 0, 800, 400)
+
+    // Draw background
+    const gradient = ctx.createLinearGradient(0, 0, 0, 400)
+    gradient.addColorStop(0, '#87CEEB')
+    gradient.addColorStop(1, '#98FB98')
+    ctx.fillStyle = gradient
+    ctx.fillRect(0, 0, 800, 400)
+
+    // Draw player
+    ctx.fillStyle = '#4CAF50'
+    ctx.fillRect(this.shooter.player.x, this.shooter.player.y, 40, 40)
+    
+    // Draw player gun
+    ctx.fillStyle = '#333'
+    ctx.fillRect(this.shooter.player.x + 35, this.shooter.player.y + 15, 15, 10)
+
+    // Draw enemies
+    ctx.fillStyle = '#F44336'
+    this.shooter.enemies.forEach(enemy => {
+      ctx.fillRect(enemy.x, enemy.y, 30, 30)
+    })
+
+    // Draw bullets
+    ctx.fillStyle = '#FFD700'
+    this.shooter.bullets.forEach(bullet => {
+      ctx.fillRect(bullet.x, bullet.y, 4, 10)
+    })
+  }
+
+  spawnEnemy() {
+    this.shooter.enemies.push({
+      x: 800,
+      y: Math.random() * 350,
+      width: 30,
+      height: 30
+    })
+  }
+
+  shooterFire() {
+    this.shooter.bullets.push({
+      x: this.shooter.player.x + 50,
+      y: this.shooter.player.y + 20,
+      vx: 8,
+      vy: 0,
+      width: 4,
+      height: 10
+    })
+  }
+
+  checkCollision(obj1, obj2) {
+    return obj1.x < obj2.x + (obj2.width || 30) &&
+           obj1.x + (obj1.width || 40) > obj2.x &&
+           obj1.y < obj2.y + (obj2.height || 30) &&
+           obj1.y + (obj1.height || 40) > obj2.y
+  }
+
+  createExplosion(x, y) {
+    // Visual explosion effect would be handled by CSS animation
+    // This is just for game logic
+  }
+
+  updateShooterHUD() {
+    const scoreEl = document.getElementById('shooter-score')
+    const healthEl = document.getElementById('shooter-health')
+    
+    if (scoreEl) scoreEl.textContent = this.shooter.score
+    if (healthEl) healthEl.textContent = this.shooter.player.health
+  }
+
+  gameOver() {
+    this.stopShooterGame()
+    this.addNotification({
+      title: "Game Over!",
+      message: `Pontuação final: ${this.shooter.score}`,
+      type: "info"
+    })
+  }
+}
+
+// Global functions for power management
+function showPowerMenu() {
+  document.getElementById("power-menu-overlay").style.display = "flex"
+}
+
+function closePowerMenu() {
+  document.getElementById("power-menu-overlay").style.display = "none"
+}
+
+function shutdownSystem() {
+  const powerOffScreen = document.getElementById("power-off-screen")
+  powerOffScreen.style.display = "flex"
+
+  setTimeout(() => {
+    powerOffScreen.classList.add("black")
+    powerOffScreen.innerHTML =
+      '<div><p>O sistema foi desligado com segurança.</p><p style="margin-top: 20px; font-size: 16px;">Você pode fechar esta aba agora.</p></div>'
+  }, 3000)
+}
+
+function restartSystem() {
+  const bootScreen = document.getElementById("boot-screen")
+  const powerOffScreen = document.getElementById("power-off-screen")
+
+  // Show power off screen first
+  powerOffScreen.style.display = "flex"
+  powerOffScreen.innerHTML =
+    '<div><i class="fas fa-redo" style="font-size: 48px; margin-bottom: 20px;"></i><p>Reiniciando...</p></div>'
+
+  setTimeout(() => {
+    powerOffScreen.style.display = "none"
+    bootScreen.style.display = "flex"
+
+    setTimeout(() => {
+      bootScreen.style.display = "none"
+      location.reload()
+    }, 3000)
+  }, 2000)
+}
+
+function sleepSystem() {
+  document.body.style.filter = "brightness(0.1)"
+  document.body.style.transition = "filter 1s ease"
+
+  const sleepOverlay = document.createElement("div")
+  sleepOverlay.id = "sleep-overlay"
+  sleepOverlay.style.cssText = `
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #000; z-index: 10000; display: flex;
+    align-items: center; justify-content: center; color: white;
+    font-size: 24px; cursor: pointer;
+  `
+  sleepOverlay.innerHTML =
+    '<div><i class="fas fa-moon" style="font-size: 48px; margin-bottom: 20px;"></i><p>Sistema em suspensão</p><p style="font-size: 16px; margin-top: 20px;">Clique para acordar</p></div>'
+
+  sleepOverlay.addEventListener("click", () => {
+    document.body.style.filter = ""
+    sleepOverlay.remove()
+  })
+
+  document.body.appendChild(sleepOverlay)
+  closePowerMenu()
+}
+
+// Global functions for calculator (legacy support)
+function clearCalculator() {
+  window.portfolioInstance?.calcClear()
+}
+function clearEntry() {
+  window.portfolioInstance?.calcClearEntry()
+}
+function backspace() {
+  window.portfolioInstance?.calcBackspace()
+}
+function inputNumber(num) {
+  window.portfolioInstance?.calcInputNumber(num)
+}
+function inputOperator(op) {
+  window.portfolioInstance?.calcInputOperator(op)
+}
+function inputDecimal() {
+  window.portfolioInstance?.calcInputDecimal()
+}
+function calculate() {
+  window.portfolioInstance?.calcCalculate()
+}
+
+// Global functions for notepad (legacy support)
+function newNote() {
+  window.portfolioInstance?.notepadNew()
+}
+function saveNote() {
+  window.portfolioInstance?.notepadSave()
+}
+function openNote() {
+  window.portfolioInstance?.notepadOpen()
+}
+function changeFontSize(size) {
+  window.portfolioInstance?.notepadChangeFontSize(size)
+}
+function toggleBold() {
+  window.portfolioInstance?.notepadToggleBold()
+}
+function toggleItalic() {
+  window.portfolioInstance?.notepadToggleItalic()
+}
+
+// Global functions for browser (legacy support)
+function browserBack() {
+  window.portfolioInstance?.browserBack()
+}
+function browserForward() {
+  window.portfolioInstance?.browserForward()
+}
+function browserRefresh() {
+  window.portfolioInstance?.browserNavigate()
+}
+function navigateToUrl() {
+  window.portfolioInstance?.browserNavigate()
+}
+function navigateToSite(url) {
+  window.portfolioInstance?.browserNavigate(url)
+}
+function addBookmark() {
+  window.portfolioInstance?.addBookmark()
+}
+function showBookmarks() {
+  window.portfolioInstance?.showBookmarks()
+}
+function removeBookmark(btn) {
+  btn.closest(".bookmark-item").remove()
+}
+function handleAddressBarEnter(e) {
+  if (e.key === "Enter") navigateToUrl()
+}
+
+// Global functions for minesweeper
+function newMinesweeperGame() {
+  window.portfolioInstance?.newMinesweeperGame()
+}
+function changeDifficulty() {
+  window.portfolioInstance?.changeDifficulty()
+}
+
+// Global functions for settings (legacy support)
+function changeTheme(theme) {
+  window.portfolioInstance?.changeTheme(theme)
+}
+function changeWallpaper(wallpaper) {
+  window.portfolioInstance?.changeWallpaper(wallpaper)
+}
+function changeTransparency(value) {
+  window.portfolioInstance?.changeTransparency(value)
+}
+function changeIconSize(size) {
+  window.portfolioInstance?.changeIconSize(size)
+}
+function toggleAnimations(enabled) {
+  window.portfolioInstance?.toggleSetting("animations", enabled)
+}
+function toggleAutoHideTaskbar(enabled) {
+  window.portfolioInstance?.toggleSetting("autoHideTaskbar", enabled)
+}
+function toggleReduceAnimations(enabled) {
+  window.portfolioInstance?.toggleSetting("reduceAnimations", enabled)
+}
+function toggleHighContrast(enabled) {
+  window.portfolioInstance?.toggleSetting("highContrast", enabled)
+}
+function toggleSystemNotifications(enabled) {
+  window.portfolioInstance?.toggleSetting("systemNotifications", enabled)
+}
+function toggleNotificationSounds(enabled) {
+  window.portfolioInstance?.toggleSetting("notificationSounds", enabled)
+}
+function toggleLockScreenNotifications(enabled) {
+  window.portfolioInstance?.toggleSetting("lockScreenNotifications", enabled)
+}
+function uploadWallpaper(input) {
+  window.portfolioInstance?.uploadWallpaper(input)
+}
+function resetAllSettings() {
+  window.portfolioInstance?.resetAllSettings()
+}
+function clearAllNotifications() {
+  window.portfolioInstance?.clearNotifications()
+}
+function searchStartMenu(query) {
+  window.portfolioInstance?.searchStartMenu(query)
+}
+
+// Adicionar funções globais para o menu de energia
+function showPowerMenuWindow() {
+  window.portfolioInstance?.showPowerMenuWindow()
+}
+
+function closePowerMenuWindow() {
+  window.portfolioInstance?.closePowerMenuWindow()
+}
+
+// Adicionar funções globais para o jogo de tiro
+function startShooterGame() {
+  window.portfolioInstance?.startShooterGame()
+}
+
+function stopShooterGame() {
+  window.portfolioInstance?.stopShooterGame()
+}
+
+// Initialize the application once the DOM is ready.
+document.addEventListener("DOMContentLoaded", () => {
+  window.portfolioInstance = new Windows11Portfolio()
+})
