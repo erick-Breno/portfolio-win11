@@ -1,7 +1,3 @@
-// Portfolio Windows 11 - Main JavaScript File (FIXED & REFACTORED)
-// Author: Erick Breno (with AI assistance)
-// Version: 2.0.0
-
 class Windows11Portfolio {
   constructor() {
     // Window Management
@@ -64,23 +60,139 @@ class Windows11Portfolio {
 
     this.init()
   }
+// ========================================
+// TASKBAR SEARCH
+// ========================================
 
-  // 1. INITIALIZATION
-  //==================================================
+setupTaskbarSearch() {
+    const searchInput = document.querySelector('.taskbar-left .search-container input');
+    if (!searchInput) return;
+
+    searchInput.addEventListener('input', (e) => {
+        this.handleTaskbarSearch(e.target.value);
+    });
+
+    searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            this.executeTaskbarSearch(e.target.value);
+        }
+    });
+
+    searchInput.addEventListener('focus', () => {
+        this.showSearchResults();
+    });
+
+    searchInput.addEventListener('blur', () => {
+        setTimeout(() => this.hideSearchResults(), 200);
+    });
+}
+
+handleTaskbarSearch(query) {
+    if (!query.trim()) {
+        this.hideSearchResults();
+        return;
+    }
+
+    const results = this.searchApps(query);
+    this.displaySearchResults(results);
+}
+
+searchApps(query) {
+    const q = query.toLowerCase();
+    const apps = [
+        { id: 'about', name: 'Sobre Mim', icon: 'fa-user', description: 'Informações sobre Erick Breno' },
+        { id: 'skills', name: 'Habilidades', icon: 'fa-code', description: 'Habilidades técnicas e experiência' },
+        { id: 'certificates', name: 'Certificados', icon: 'fa-certificate', description: 'Certificações profissionais' },
+        { id: 'projects', name: 'Projetos', icon: 'fa-briefcase', description: 'Portfólio de projetos' },
+        { id: 'contact', name: 'Contato', icon: 'fa-envelope', description: 'Entre em contato' },
+        { id: 'calculator', name: 'Calculadora', icon: 'fa-calculator', description: 'Calculadora científica' },
+        { id: 'notepad', name: 'Bloco de Notas', icon: 'fa-sticky-note', description: 'Editor de texto' },
+        { id: 'browser', name: 'Navegador', icon: 'fa-globe', description: 'Navegador web' },
+        { id: 'minesweeper', name: 'Campo Minado', icon: 'fa-bomb', description: 'Jogo Campo Minado' },
+        { id: 'shooter', name: 'Metal Guns', icon: 'fa-crosshairs', description: 'Jogo de tiro' },
+        { id: 'settings', name: 'Configurações', icon: 'fa-cog', description: 'Configurações do sistema' }
+    ];
+
+    return apps.filter(app => 
+        app.name.toLowerCase().includes(q) || 
+        app.description.toLowerCase().includes(q)
+    ).slice(0, 5);
+}
+
+displaySearchResults(results) {
+    let resultsContainer = document.getElementById('search-results');
+    
+    if (!resultsContainer) {
+        resultsContainer = document.createElement('div');
+        resultsContainer.id = 'search-results';
+        resultsContainer.className = 'search-results-panel';
+        document.querySelector('.search-container').appendChild(resultsContainer);
+    }
+
+    if (results.length === 0) {
+        resultsContainer.innerHTML = '<div class="search-no-results">Nenhum resultado encontrado</div>';
+    } else {
+        resultsContainer.innerHTML = results.map(app => `
+            <div class="search-result-item" data-app="${app.id}">
+                <i class="fas ${app.icon}"></i>
+                <div class="search-result-info">
+                    <h4>${app.name}</h4>
+                    <p>${app.description}</p>
+                </div>
+            </div>
+        `).join('');
+
+        // Adicionar eventos de clique
+        resultsContainer.querySelectorAll('.search-result-item').forEach(item => {
+            item.addEventListener('click', () => {
+                this.openWindow(item.dataset.app);
+                this.hideSearchResults();
+                document.querySelector('.taskbar-left .search-container input').value = '';
+            });
+        });
+    }
+
+    resultsContainer.style.display = 'block';
+}
+
+showSearchResults() {
+    const resultsContainer = document.getElementById('search-results');
+    if (resultsContainer && resultsContainer.innerHTML.trim()) {
+        resultsContainer.style.display = 'block';
+    }
+}
+
+hideSearchResults() {
+    const resultsContainer = document.getElementById('search-results');
+    if (resultsContainer) {
+        resultsContainer.style.display = 'none';
+    }
+}
+
+executeTaskbarSearch(query) {
+    const results = this.searchApps(query);
+    if (results.length > 0) {
+        this.openWindow(results[0].id);
+        this.hideSearchResults();
+        document.querySelector('.taskbar-left .search-container input').value = '';
+    }
+}
+
+  
+
   init() {
     this.setupEventListeners()
+    this.setupTaskbarSearch(); 
     this.applySettings()
     this.updateClock()
     this.showWelcomeNotification()
     this.detectSystemSpecs()
     this.updateBookmarksList()
     setInterval(() => this.updateClock(), 1000)
+
   }
 
-  // 2. EVENT HANDLING SETUP
-  //==================================================
   setupEventListeners() {
-    // --- App Launchers ---
     document.querySelectorAll(".desktop-icon, .start-app").forEach((icon) => {
       const appId = icon.dataset.app
       icon.addEventListener("click", () => {
@@ -1307,115 +1419,69 @@ class Windows11Portfolio {
   }
 
   updateShooterGame() {
-    if (!this.shooter.gameRunning) return
+  if (!this.shooter.gameRunning) return;
 
-    // Move player
-    if (this.shooter.keys["a"] || this.shooter.keys["arrowleft"]) {
-      this.shooter.player.x = Math.max(0, this.shooter.player.x - 5)
-    }
-    if (this.shooter.keys["d"] || this.shooter.keys["arrowright"]) {
-      this.shooter.player.x = Math.min(760, this.shooter.player.x + 5)
-    }
-    if (this.shooter.keys["w"] || this.shooter.keys["arrowup"]) {
-      this.shooter.player.y = Math.max(0, this.shooter.player.y - 5)
-    }
-    if (this.shooter.keys["s"] || this.shooter.keys["arrowdown"]) {
-      this.shooter.player.y = Math.min(360, this.shooter.player.y + 5)
-    }
+  const { player, enemies, bullets, keys } = this.shooter;
 
-    // Spawn enemies
-    this.shooter.enemySpawnTimer++
-    if (this.shooter.enemySpawnTimer > 60) {
-      // Every second
-      this.spawnEnemy()
-      this.shooter.enemySpawnTimer = 0
-    }
+  // Movimentação
+  if (keys["a"] || keys["arrowleft"]) player.x = Math.max(0, player.x - 5);
+  if (keys["d"] || keys["arrowright"]) player.x = Math.min(760, player.x + 5);
+  if (keys["w"] || keys["arrowup"]) player.y = Math.max(0, player.y - 5);
+  if (keys["s"] || keys["arrowdown"]) player.y = Math.min(360, player.y + 5);
 
-    // Update bullets
-    this.shooter.bullets.forEach((bullet, index) => {
-      bullet.x += bullet.vx
-      bullet.y += bullet.vy
-
-      // Remove bullets that are off screen
-      if (bullet.x < 0 || bullet.x > 800 || bullet.y < 0 || bullet.y > 400) {
-        this.shooter.bullets.splice(index, 1)
-      }
-    })
-
-    // Update enemies
-    this.shooter.enemies.forEach((enemy, index) => {
-      enemy.x -= 2 // Move left
-
-      // Remove enemies that are off screen
-      if (enemy.x < -30) {
-        this.shooter.enemies.splice(index, 1)
-      }
-
-      // Check collision with player
-      if (this.checkCollision(this.shooter.player, enemy)) {
-        this.shooter.player.health -= 10
-        this.shooter.enemies.splice(index, 1)
-
-        if (this.shooter.player.health <= 0) {
-          this.gameOver()
-        }
-      }
-    })
-
-    // Check bullet-enemy collisions
-    this.shooter.bullets.forEach((bullet, bulletIndex) => {
-      this.shooter.enemies.forEach((enemy, enemyIndex) => {
-        if (this.checkCollision(bullet, enemy)) {
-          // Remove bullet and enemy
-          this.shooter.bullets.splice(bulletIndex, 1)
-          this.shooter.enemies.splice(enemyIndex, 1)
-
-          // Add score
-          this.shooter.score += 10
-
-          // Create explosion effect
-          this.createExplosion(enemy.x, enemy.y)
-        }
-      })
-    })
-
-    this.updateShooterHUD()
+  // Criação e movimento de inimigos
+  if (Math.random() < 0.02) {
+    enemies.push({ x: 800, y: Math.random() * 370, width: 30, height: 30 });
   }
+  enemies.forEach((enemy, i) => {
+    enemy.x -= 3;
+    if (enemy.x < -30) enemies.splice(i, 1);
+  });
 
-  renderShooterGame() {
-    const ctx = this.shooter.ctx
-    if (!ctx) return
+  // Balas e colisões
+  bullets.forEach((b, i) => {
+    b.x += 10;
+    if (b.x > 800) bullets.splice(i, 1);
+  });
 
-    // Clear canvas
-    ctx.clearRect(0, 0, 800, 400)
+  enemies.forEach((enemy, ei) => {
+    bullets.forEach((bullet, bi) => {
+      if (this.checkCollision(bullet, enemy)) {
+        enemies.splice(ei, 1);
+        bullets.splice(bi, 1);
+        this.shooter.score += 10;
+      }
+    });
+  });
 
-    // Draw background
-    const gradient = ctx.createLinearGradient(0, 0, 0, 400)
-    gradient.addColorStop(0, "#87CEEB")
-    gradient.addColorStop(1, "#98FB98")
-    ctx.fillStyle = gradient
-    ctx.fillRect(0, 0, 800, 400)
+  this.updateShooterHUD();
+  this.renderShooterGame();
+}
 
-    // Draw player
-    ctx.fillStyle = "#4CAF50"
-    ctx.fillRect(this.shooter.player.x, this.shooter.player.y, 40, 40)
+renderShooterGame() {
+  const ctx = this.shooter.ctx;
+  if (!ctx) return;
+  ctx.clearRect(0, 0, 800, 400);
 
-    // Draw player gun
-    ctx.fillStyle = "#333"
-    ctx.fillRect(this.shooter.player.x + 35, this.shooter.player.y + 15, 15, 10)
+  // Fundo
+  const grad = ctx.createLinearGradient(0, 0, 0, 400);
+  grad.addColorStop(0, "#87CEEB");
+  grad.addColorStop(1, "#98FB98");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 800, 400);
 
-    // Draw enemies
-    ctx.fillStyle = "#F44336"
-    this.shooter.enemies.forEach((enemy) => {
-      ctx.fillRect(enemy.x, enemy.y, 30, 30)
-    })
+  // Player
+  ctx.fillStyle = "#4CAF50";
+  ctx.fillRect(this.shooter.player.x, this.shooter.player.y, 40, 40);
 
-    // Draw bullets
-    ctx.fillStyle = "#FFD700"
-    this.shooter.bullets.forEach((bullet) => {
-      ctx.fillRect(bullet.x, bullet.y, 4, 10)
-    })
-  }
+  // Inimigos
+  ctx.fillStyle = "#F44336";
+  this.shooter.enemies.forEach(e => ctx.fillRect(e.x, e.y, e.width, e.height));
+
+  // Balas
+  ctx.fillStyle = "#FFD700";
+  this.shooter.bullets.forEach(b => ctx.fillRect(b.x, b.y, b.width, b.height));
+}
 
   spawnEnemy() {
     this.shooter.enemies.push({
@@ -1469,71 +1535,190 @@ class Windows11Portfolio {
   }
 }
 
-// Global functions for power management
-function showPowerMenu() {
-  document.getElementById("power-menu-overlay").style.display = "flex"
+// ========================================
+// POWER MANAGEMENT - FIXED
+// ========================================
+
+function showPowerMenuWindow() {
+    const powerWindow = document.getElementById('power-menu-window');
+    if (powerWindow) {
+        powerWindow.classList.add('active');
+        powerWindow.style.display = 'flex';
+    }
 }
 
-function closePowerMenu() {
-  document.getElementById("power-menu-overlay").style.display = "none"
+function closePowerMenuWindow() {
+    const powerWindow = document.getElementById('power-menu-window');
+    if (powerWindow) {
+        powerWindow.classList.remove('active');
+        powerWindow.style.display = 'none';
+    }
 }
 
 function shutdownSystem() {
-  const powerOffScreen = document.getElementById("power-off-screen")
-  powerOffScreen.style.display = "flex"
-
-  setTimeout(() => {
-    powerOffScreen.classList.add("black")
-    powerOffScreen.innerHTML =
-      '<div><p>O sistema foi desligado com segurança.</p><p style="margin-top: 20px; font-size: 16px;">Você pode fechar esta aba agora.</p></div>'
-  }, 3000)
+    closePowerMenuWindow();
+    
+    const powerOffScreen = document.getElementById('power-off-screen');
+    if (!powerOffScreen) return;
+    
+    // Mostrar tela de desligamento
+    powerOffScreen.style.display = 'flex';
+    powerOffScreen.style.background = 'linear-gradient(135deg, #1a1a1a 0%, #000000 100%)';
+    
+    // Esconder desktop e taskbar
+    document.querySelector('.desktop').style.display = 'none';
+    document.getElementById('taskbar').style.display = 'none';
+    
+    // Após 2 segundos, mostrar mensagem final com opção de religar
+    setTimeout(() => {
+        powerOffScreen.innerHTML = `
+            <div style="text-align: center;">
+                <i class="fas fa-power-off" style="font-size: 64px; color: #e74c3c; margin-bottom: 30px;"></i>
+                <p style="font-size: 24px; margin-bottom: 15px;">Sistema desligado com segurança</p>
+                <p style="font-size: 16px; color: #888; margin-bottom: 30px;">Você pode fechar esta aba ou religar o sistema</p>
+                <button onclick="powerOnSystem()" style="
+                    background: linear-gradient(135deg, #0078d4, #106ebe);
+                    color: white;
+                    border: none;
+                    padding: 15px 40px;
+                    font-size: 18px;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 10px;
+                    transition: all 0.3s ease;
+                    box-shadow: 0 4px 15px rgba(0, 120, 212, 0.3);
+                " onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 20px rgba(0, 120, 212, 0.5)';" 
+                   onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 15px rgba(0, 120, 212, 0.3)';">
+                    <i class="fas fa-power-off"></i>
+                    Ligar Sistema
+                </button>
+            </div>
+        `;
+        document.body.style.background = '#000';
+    }, 2000);
 }
 
-function restartSystem() {
-  const bootScreen = document.getElementById("boot-screen")
-  const powerOffScreen = document.getElementById("power-off-screen")
-
-  // Show power off screen first
-  powerOffScreen.style.display = "flex"
-  powerOffScreen.innerHTML =
-    '<div><i class="fas fa-redo" style="font-size: 48px; margin-bottom: 20px;"></i><p>Reiniciando...</p></div>'
-
-  setTimeout(() => {
-    powerOffScreen.style.display = "none"
-    bootScreen.style.display = "flex"
-
+function powerOnSystem() {
+    const powerOffScreen = document.getElementById('power-off-screen');
+    const bootScreen = document.getElementById('boot-screen');
+    
+    // Esconder tela de desligamento
+    powerOffScreen.style.display = 'none';
+    
+    // Mostrar boot screen
+    bootScreen.style.display = 'flex';
+    bootScreen.innerHTML = `
+        <div style="text-align: center;">
+            <div class="windows-logo-boot">
+                <div class="windows-logo"></div>
+            </div>
+            <div class="boot-spinner"></div>
+            <p style="color: white; margin-top: 20px;">Iniciando Windows 11...</p>
+        </div>
+    `;
+    
+    // Resetar fundo do body
+    document.body.style.background = '';
+    
+    // Após 3 segundos, mostrar desktop novamente
     setTimeout(() => {
-      bootScreen.style.display = "none"
-      location.reload()
-    }, 3000)
-  }, 2000)
+        bootScreen.style.display = 'none';
+        document.querySelector('.desktop').style.display = 'block';
+        document.getElementById('taskbar').style.display = 'flex';
+        
+        // Mostrar notificação de boas-vindas
+        if (window.portfolio) {
+            window.portfolio.showNotification('Sistema Iniciado', 'Bem-vindo de volta ao Windows 11!');
+        }
+    }, 3000);
+}
+
+
+
+function restartSystem() {
+    closePowerMenuWindow();
+    
+    const powerOffScreen = document.getElementById('power-off-screen');
+    const bootScreen = document.getElementById('boot-screen');
+    
+    if (!powerOffScreen || !bootScreen) return;
+    
+    // Esconder desktop e taskbar
+    document.querySelector('.desktop').style.display = 'none';
+    document.getElementById('taskbar').style.display = 'none';
+    
+    // Mostrar tela de desligamento
+    powerOffScreen.style.display = 'flex';
+    powerOffScreen.innerHTML = `
+        <div style="text-align: center;">
+            <i class="fas fa-redo" style="font-size: 48px; margin-bottom: 20px; animation: spin 2s linear infinite;"></i>
+            <p>Reiniciando...</p>
+        </div>
+    `;
+    
+    // Após 2 segundos, mostrar boot screen
+    setTimeout(() => {
+        powerOffScreen.style.display = 'none';
+        bootScreen.style.display = 'flex';
+        
+        // Após 3 segundos, recarregar página
+        setTimeout(() => {
+            location.reload();
+        }, 3000);
+    }, 2000);
 }
 
 function sleepSystem() {
-  document.body.style.filter = "brightness(0.1)"
-  document.body.style.transition = "filter 1s ease"
-
-  const sleepOverlay = document.createElement("div")
-  sleepOverlay.id = "sleep-overlay"
-  sleepOverlay.style.cssText = `
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: #000; z-index: 10000; display: flex;
-    align-items: center; justify-content: center; color: white;
-    font-size: 24px; cursor: pointer;
-  `
-  sleepOverlay.innerHTML =
-    '<div><i class="fas fa-moon" style="font-size: 48px; margin-bottom: 20px;"></i><p>Sistema em suspensão</p><p style="font-size: 16px; margin-top: 20px;">Clique para acordar</p></div>'
-
-  sleepOverlay.addEventListener("click", () => {
-    document.body.style.filter = ""
-    sleepOverlay.remove()
-  })
-
-  document.body.appendChild(sleepOverlay)
-  closePowerMenu()
+    closePowerMenuWindow();
+    
+    // Criar overlay de suspensão
+    const sleepOverlay = document.createElement('div');
+    sleepOverlay.id = 'sleep-overlay';
+    sleepOverlay.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: #000;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        color: white;
+        cursor: pointer;
+        animation: fadeIn 1s ease;
+    `;
+    
+    sleepOverlay.innerHTML = `
+        <i class="fas fa-moon" style="font-size: 64px; margin-bottom: 20px; opacity: 0.7;"></i>
+        <p style="font-size: 24px; margin-bottom: 10px;">Sistema em suspensão</p>
+        <p style="font-size: 16px; opacity: 0.7;">Clique em qualquer lugar para acordar</p>
+    `;
+    
+    // Ao clicar, remover overlay
+    sleepOverlay.addEventListener('click', () => {
+        sleepOverlay.style.animation = 'fadeOut 0.5s ease';
+        setTimeout(() => {
+            sleepOverlay.remove();
+        }, 500);
+    });
+    
+    document.body.appendChild(sleepOverlay);
 }
 
-// Global functions for calculator (legacy support)
+
+window.showPowerMenuWindow = showPowerMenuWindow;
+window.closePowerMenuWindow = closePowerMenuWindow;
+window.shutdownSystem = shutdownSystem;
+window.restartSystem = restartSystem;
+window.sleepSystem = sleepSystem;
+window.powerOnSystem = powerOnSystem;
+
+// calculadora
 function clearCalculator() {
   window.portfolioInstance?.calcClear()
 }

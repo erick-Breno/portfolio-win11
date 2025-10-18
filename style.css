@@ -1,8 +1,3 @@
-/* Portfolio Windows 11 - CSS Styles */
-/* Author: Erick Breno (with AI assistance) */
-/* Version: 2.0.0 */
-
-/* CSS Variables - Dark Theme as Default */
 :root {
   --primary-color: #0078d4;
   --secondary-color: #106ebe;
@@ -50,7 +45,10 @@
   padding: 0;
   box-sizing: border-box;
 }
-
+a{
+  text-decoration: none;
+  color: var(--text-color);
+}
 body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background: url("https://images6.alphacoders.com/115/thumb-1920-1152265.jpg") center / cover no-repeat fixed;
@@ -155,6 +153,263 @@ body {
 .power-option i {
   font-size: 24px;
   margin-bottom: 8px;
+}
+/* ========================================
+   POWER MANAGEMENT ANIMATIONS
+   ======================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#power-off-screen,
+#boot-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+.power-menu-window {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    z-index: 9999;
+    box-shadow: 0 8px 32px var(--shadow-color);
+    min-width: 400px;
+}
+
+.power-menu-window.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.power-menu-option {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin: 10px 0;
+    background: var(--background-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.power-menu-option:hover {
+    background: var(--primary-color);
+    transform: translateX(5px);
+}
+
+.power-menu-option i {
+    font-size: 32px;
+    margin-right: 20px;
+}
+
+.option-info h4 {
+    margin: 0 0 5px 0;
+    font-size: 18px;
+}
+
+.option-info p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.7;
+}
+/* Botão de ligar sistema */
+#power-off-screen button {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#power-off-screen button:active {
+    transform: scale(0.95) !important;
+    box-shadow: 0 2px 10px rgba(0, 120, 212, 0.4) !important;
+}
+
+.boot-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top-color: #0078d4;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+.windows-logo-boot {
+    margin-bottom: 20px;
+}
+
+.windows-logo {
+    width: 80px;
+    height: 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 8px;
+    margin: 0 auto;
+}
+
+.windows-logo::before,
+.windows-logo::after {
+    content: '';
+    background: #0078d4;
+}
+
+.windows-logo div {
+    background: #0078d4;
+}
+/* ========================================
+   TASKBAR SEARCH RESULTS
+   ======================================== */
+
+.search-container {
+    position: relative;
+}
+
+.search-results-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 450px;
+    max-height: 500px;
+    overflow-y: auto;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 32px var(--shadow-color);
+    display: none;
+    z-index: 9999;
+    animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    gap: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item:hover {
+    background: var(--primary-color);
+    transform: translateX(5px);
+}
+
+.search-result-item i {
+    font-size: 32px;
+    color: var(--primary-color);
+    min-width: 40px;
+    text-align: center;
+}
+
+.search-result-item:hover i {
+    color: white;
+}
+
+.search-result-info {
+    flex: 1;
+}
+
+.search-result-info h4 {
+    margin: 0 0 5px 0;
+    font-size: 16px;
+    color: var(--text-color);
+}
+
+.search-result-info p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-light);
+    opacity: 0.8;
+}
+
+.search-no-results {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+/* Scrollbar customizada para resultados de busca */
+.search-results-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+.search-results-panel::-webkit-scrollbar-track {
+    background: var(--background-color);
+    border-radius: 4px;
+}
+
+.search-results-panel::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+.search-results-panel::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .search-results-panel {
+        width: calc(100vw - 40px);
+        left: 50%;
+        transform: translateX(-50%);
+    }
 }
 
 /* Desktop */
@@ -451,7 +706,7 @@ body {
 .contact-info-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 15px;
+  gap: 29px;
 }
 
 .contact-info-item {
@@ -461,6 +716,8 @@ body {
   padding: 15px;
   background: rgba(255, 255, 255, 0.05);
   border-radius: var(--border-radius);
+  max-height: 100px;
+    width: 300px;
 }
 
 .contact-info-item i {
@@ -919,7 +1176,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 15px;
+  margin: 15px;
 }
 
 .tech-tag {
@@ -2331,13 +2588,13 @@ body {
 }
 
 .windows-logo {
-  width: 20px;
-  height: 20px;
-  background: var(--primary-color);
-  position: relative;
-  transform: rotate(45deg);
+  width: 60px;
+  height: 60px;
+  
 }
-
+.stat-item{
+  margin: 15px;
+}
 .windows-logo::before,
 .windows-logo::after {
   content: "";
