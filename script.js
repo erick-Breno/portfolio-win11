@@ -199,6 +199,16 @@ executeTaskbarSearch(query) {
         this.openWindow(appId)
         if (icon.classList.contains("start-app")) this.closeStartMenu()
       })
+    // Dentro do constructor() ou de setupEventListeners()
+    if (window.emailjs && typeof window.emailjs.init === 'function') {
+      window.emailjs.init('y1U99Kd1N_jNMEQWb');
+    }
+
+    const form = document.getElementById('contactForm');
+    if (form) {
+      form.addEventListener('submit', (e) => this.handleContactForm(e));
+}
+
     })
 
     // --- Taskbar and Panels ---
@@ -250,7 +260,10 @@ executeTaskbarSearch(query) {
       btn.addEventListener("click", (e) => this.filterProjects(e.currentTarget.dataset.filter))
     })
     document.getElementById("startMenuSearch").addEventListener("input", (e) => this.searchStartMenu(e.target.value))
-    document.getElementById("contactForm")?.addEventListener("submit", (e) => this.handleContactForm(e))
+    const cf = document.getElementById('contactForm');
+    if (cf) {
+      cf.addEventListener('submit', e => this.handleContactForm(e));
+    }
     document.addEventListener("keydown", (e) => this.handleKeyboardShortcuts(e))
   }
 
@@ -755,24 +768,47 @@ executeTaskbarSearch(query) {
     })
   }
 
-  // --- Contact Form ---
-  handleContactForm(e) {
-    e.preventDefault()
-    const btn = e.target.querySelector('button[type="submit"]')
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...'
-    btn.disabled = true
-    setTimeout(() => {
-      alert("Mensagem enviada com sucesso! Entrarei em contato em breve.")
-      e.target.reset()
-      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Mensagem'
-      btn.disabled = false
-      this.addNotification({
-        title: "Mensagem Enviada",
-        message: "Sua mensagem foi enviada com sucesso!",
-        type: "success",
-      })
-    }, 1500)
+  // Dentro da classe Windows11Portfolio
+handleContactForm(e) {
+  e.preventDefault();
+
+  const form = e.target; // #contactForm
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const originalHtml = submitBtn ? submitBtn.innerHTML : '';
+
+  if (submitBtn) {
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+    submitBtn.disabled = true;
   }
+
+  if (!window.emailjs || typeof window.emailjs.sendForm !== 'function') {
+    alert('Falha ao carregar o EmailJS. Verifique a tag do SDK no index.html.');
+    if (submitBtn) {
+      submitBtn.innerHTML = originalHtml || '<i class="fas fa-paper-plane"></i> Enviar Mensagem';
+      submitBtn.disabled = false;
+    }
+    return;
+  }
+
+  window.emailjs
+    .sendForm('service_glfu4ak', 'template_g9boo8j', form)
+    .then(() => {
+      alert('Mensagem enviada com sucesso!');
+      form.reset();
+      this.addNotification({ title: 'Mensagem Enviada', message: 'Sua mensagem foi enviada com sucesso!', type: 'success' });
+    })
+    .catch((error) => {
+      console.error('EmailJS error:', error);
+      alert('Falha ao enviar a mensagem. Tente novamente mais tarde.');
+      this.addNotification({ title: 'Erro no envio', message: 'Não foi possível enviar sua mensagem.', type: 'info' });
+    })
+    .then(() => {
+      if (submitBtn) {
+        submitBtn.innerHTML = originalHtml || '<i class="fas fa-paper-plane"></i> Enviar Mensagem';
+        submitBtn.disabled = false;
+      }
+    });
+}
 
   // --- Notifications ---
   addNotification({ title, message, type = "info" }) {
@@ -1337,202 +1373,70 @@ executeTaskbarSearch(query) {
     document.getElementById("resolutionInfo").textContent = `${screen.width} x ${screen.height}`
   }
 
-  // Adicionar inicialização do jogo de tiro
-  shooterInit() {
-    this.initShooterGame()
-  }
+// ========================================
+// DOOM GAME - JS-DOS WORKING VERSION
+// ========================================
 
-  initShooterGame() {
-    const gameContainer = document.getElementById("shooter-game-container")
-    if (!gameContainer) return
-
-    // Reset game state
-    this.shooter = {
-      player: { x: 50, y: 360, health: 100 },
-      enemies: [],
-      bullets: [],
-      score: 0,
-      gameRunning: false,
-      gameLoop: null,
-      keys: {},
-      enemySpawnTimer: 0,
+shooterInit() {
+    // Inicializar DOOM quando a janela abrir
+    if (typeof Dosbox !== 'undefined' && !window.dosbox) {
+        setTimeout(() => {
+            this.loadDoom();
+        }, 500);
     }
-
-    // Setup canvas
-    const canvas = document.getElementById("shooter-canvas")
-    if (canvas) {
-      this.shooter.canvas = canvas
-      this.shooter.ctx = canvas.getContext("2d")
-      canvas.width = 800
-      canvas.height = 400
-    }
-
-    this.setupShooterControls()
-    this.updateShooterHUD()
-  }
-
-  setupShooterControls() {
-    // Keyboard controls
-    document.addEventListener("keydown", (e) => {
-      if (this.activeApp === "shooter") {
-        this.shooter.keys[e.key.toLowerCase()] = true
-        if (e.key === " ") {
-          e.preventDefault()
-          this.shooterFire()
-        }
-      }
-    })
-
-    document.addEventListener("keyup", (e) => {
-      if (this.activeApp === "shooter") {
-        this.shooter.keys[e.key.toLowerCase()] = false
-      }
-    })
-
-    // Mouse controls
-    const canvas = document.getElementById("shooter-canvas")
-    if (canvas) {
-      canvas.addEventListener("click", (e) => {
-        if (this.activeApp === "shooter") {
-          this.shooterFire()
-        }
-      })
-    }
-  }
-
-  startShooterGame() {
-    if (this.shooter.gameRunning) return
-
-    this.shooter.gameRunning = true
-    this.shooter.gameLoop = setInterval(() => {
-      this.updateShooterGame()
-      this.renderShooterGame()
-    }, 1000 / 60) // 60 FPS
-  }
-
-  stopShooterGame() {
-    this.shooter.gameRunning = false
-    if (this.shooter.gameLoop) {
-      clearInterval(this.shooter.gameLoop)
-      this.shooter.gameLoop = null
-    }
-  }
-
-  updateShooterGame() {
-  if (!this.shooter.gameRunning) return;
-
-  const { player, enemies, bullets, keys } = this.shooter;
-
-  // Movimentação
-  if (keys["a"] || keys["arrowleft"]) player.x = Math.max(0, player.x - 5);
-  if (keys["d"] || keys["arrowright"]) player.x = Math.min(760, player.x + 5);
-  if (keys["w"] || keys["arrowup"]) player.y = Math.max(0, player.y - 5);
-  if (keys["s"] || keys["arrowdown"]) player.y = Math.min(360, player.y + 5);
-
-  // Criação e movimento de inimigos
-  if (Math.random() < 0.02) {
-    enemies.push({ x: 800, y: Math.random() * 370, width: 30, height: 30 });
-  }
-  enemies.forEach((enemy, i) => {
-    enemy.x -= 3;
-    if (enemy.x < -30) enemies.splice(i, 1);
-  });
-
-  // Balas e colisões
-  bullets.forEach((b, i) => {
-    b.x += 10;
-    if (b.x > 800) bullets.splice(i, 1);
-  });
-
-  enemies.forEach((enemy, ei) => {
-    bullets.forEach((bullet, bi) => {
-      if (this.checkCollision(bullet, enemy)) {
-        enemies.splice(ei, 1);
-        bullets.splice(bi, 1);
-        this.shooter.score += 10;
-      }
-    });
-  });
-
-  this.updateShooterHUD();
-  this.renderShooterGame();
 }
 
-renderShooterGame() {
-  const ctx = this.shooter.ctx;
-  if (!ctx) return;
-  ctx.clearRect(0, 0, 800, 400);
-
-  // Fundo
-  const grad = ctx.createLinearGradient(0, 0, 0, 400);
-  grad.addColorStop(0, "#87CEEB");
-  grad.addColorStop(1, "#98FB98");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 800, 400);
-
-  // Player
-  ctx.fillStyle = "#4CAF50";
-  ctx.fillRect(this.shooter.player.x, this.shooter.player.y, 40, 40);
-
-  // Inimigos
-  ctx.fillStyle = "#F44336";
-  this.shooter.enemies.forEach(e => ctx.fillRect(e.x, e.y, e.width, e.height));
-
-  // Balas
-  ctx.fillStyle = "#FFD700";
-  this.shooter.bullets.forEach(b => ctx.fillRect(b.x, b.y, b.width, b.height));
+loadDoom() {
+    try {
+        window.dosbox = new Dosbox({
+            id: "dosbox",
+            onload: function (dosbox) {
+                console.log("DOSBox carregado!");
+                dosbox.run("https://js-dos.com/cdn/upload/DOOM-@evilution.zip", "./DOOM/DOOM.EXE");
+            },
+            onrun: function (dosbox, app) {
+                console.log("DOOM iniciado: " + app);
+                if (window.portfolio) {
+                    portfolio.showNotification('DOOM', 'Jogo carregado! Clique e pressione Enter para começar.');
+                }
+            }
+        });
+    } catch (error) {
+        console.error("Erro ao carregar DOOM:", error);
+        this.showDoomError();
+    }
 }
 
-  spawnEnemy() {
-    this.shooter.enemies.push({
-      x: 800,
-      y: Math.random() * 350,
-      width: 30,
-      height: 30,
-    })
-  }
+showDoomError() {
+    const dosboxContainer = document.getElementById('dosbox');
+    if (dosboxContainer) {
+        dosboxContainer.innerHTML = `
+            <div style="display: flex; align-items: center; justify-content: center; height: 400px; background: #000; color: white; flex-direction: column; padding: 40px;">
+                <i class="fas fa-exclamation-triangle" style="font-size: 64px; color: #e74c3c; margin-bottom: 20px;"></i>
+                <h3 style="margin: 0 0 10px 0;">Erro ao carregar DOOM</h3>
+                <p style="margin: 0; color: #888;">Não foi possível inicializar o DOSBox.</p>
+                <button onclick="location.reload()" style="margin-top: 20px; background: #a00; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+                    Recarregar Página
+                </button>
+            </div>
+        `;
+    }
+}
 
-  shooterFire() {
-    this.shooter.bullets.push({
-      x: this.shooter.player.x + 50,
-      y: this.shooter.player.y + 20,
-      vx: 8,
-      vy: 0,
-      width: 4,
-      height: 10,
-    })
-  }
-
-  checkCollision(obj1, obj2) {
-    return (
-      obj1.x < obj2.x + (obj2.width || 30) &&
-      obj1.x + (obj1.width || 40) > obj2.x &&
-      obj1.y < obj2.y + (obj2.height || 30) &&
-      obj1.y + (obj1.height || 40) > obj2.y
-    )
-  }
-
-  createExplosion(x, y) {
-    // Visual explosion effect would be handled by CSS animation
-    // This is just for game logic
-  }
-
-  updateShooterHUD() {
-    const scoreEl = document.getElementById("shooter-score")
-    const healthEl = document.getElementById("shooter-health")
-
-    if (scoreEl) scoreEl.textContent = this.shooter.score
-    if (healthEl) healthEl.textContent = this.shooter.player.health
-  }
-
-  gameOver() {
-    this.stopShooterGame()
-    this.addNotification({
-      title: "Game Over!",
-      message: `Pontuação final: ${this.shooter.score}`,
-      type: "info",
-    })
-  }
+stopShooterGame() {
+    if (window.dosbox) {
+        try {
+            // Limpar o container
+            const dosboxEl = document.getElementById('dosbox');
+            if (dosboxEl) {
+                dosboxEl.innerHTML = '';
+            }
+            window.dosbox = null;
+        } catch (error) {
+            console.error("Erro ao parar DOOM:", error);
+        }
+    }
+}
 }
 
 // ========================================
