@@ -284,9 +284,70 @@
                     <h1>Habilidades</h1>
                     <p>Tecnologias e ferramentas</p>
                 </div>
-                <div class="app-content" id="skillsContent"></div>
+                <div class="skills-overview">
+                    <div class="skill-summary">
+                        <div class="summary-item">
+                            <h3>Frontend</h3>
+                            <div class="summary-score">72%</div>
+                        </div>
+                        <div class="summary-item">
+                            <h3>Backend</h3>
+                            <div class="summary-score">53%</div>
+                        </div>
+                        <div class="summary-item">
+                            <h3>Mobile</h3>
+                            <div class="summary-score">48%</div>
+                        </div>
+                    </div>
+                </div>
+                    
+                    <div class="skills-detailed">
+                        <div class="skill-category-detailed">
+                            <h3><i class="fas fa-desktop"></i> Frontend Development</h3>
+                            <div class="skills-list-detailed">
+                                <div class="skill-item-detailed">
+                                    <div class="skill-info">
+                                        <span class="skill-name">React.js</span>
+                                        <span class="skill-level">Basico</span>
+                                        <span class="skill-percentage">40%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" data-width="50"></div>
+                                    </div>
+                                    <div class="skill-experience">1 ano • 2 projetos</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-category-detailed">
+                            <h3><i class="fas fa-server"></i> Backend Development</h3>
+                            <div class="skills-list-detailed">
+                                <div class="skill-item-detailed">
+                                    <div class="skill-info">
+                                        <span class="skill-name">Node.js</span>
+                                        <span class="skill-level">Intermediario</span>
+                                        <span class="skill-percentage">60%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" data-width="60"></div>
+                                    </div>
+                                    <div class="skill-experience">1 ano • 4+ projetos</div>
+                                </div>
+                                <div class="skill-item-detailed">
+                                    <div class="skill-info">
+                                        <span class="skill-name">Python</span>
+                                        <span class="skill-level">Intermediario/span>
+                                        <span class="skill-percentage">87%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" data-width="87"></div>
+                                    </div>
+                                    <div class="skill-experience">2+ anos • 35+ projetos</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
             </div>
-
             <!-- Experience App -->
             <div id="experienceApp" class="app-screen">
                 <div class="app-header" style="background: linear-gradient(135deg, #a855f7, #9333ea);">
@@ -311,7 +372,7 @@
                             </div>
                             <div>
                                 <p style="font-size: 12px; color: #999; margin: 0;">Email</p>
-                                <p style="margin: 0;">seu.email@exemplo.com</p>
+                                <p style="margin: 0;">erickbreno128@gmail.com</p>
                             </div>
                         </div>
                         <div class="contact-info">
@@ -320,7 +381,7 @@
                             </div>
                             <div>
                                 <p style="font-size: 12px; color: #999; margin: 0;">Telefone</p>
-                                <p style="margin: 0;">+55 (11) 99999-9999</p>
+                                <p style="margin: 0;">+55 (99) 99103-4431</p>
                             </div>
                         </div>
                         <div class="contact-info">
@@ -329,7 +390,7 @@
                             </div>
                             <div>
                                 <p style="font-size: 12px; color: #999; margin: 0;">Localização</p>
-                                <p style="margin: 0;">São Paulo, Brasil</p>
+                                <p style="margin: 0;">Açailândia, MA</p>
                             </div>
                         </div>
                     </div>
@@ -463,7 +524,7 @@
                         <h2 style="color: #6366f1;">ℹ️ Sobre</h2>
                         <p style="margin: 4px 0; color: #999; font-size: 14px;">Versão do Sistema: Android Portfolio 2.0</p>
                         <p style="margin: 4px 0; color: #999; font-size: 14px;">Build: 2025.10.26</p>
-                        <p style="margin: 4px 0; color: #999; font-size: 14px;">Desenvolvedor: Seu Nome</p>
+                        <p style="margin: 4px 0; color: #999; font-size: 14px;">Desenvolvedor: Erick Breno</p>
                     </div>
                 </div>
             </div>
@@ -543,28 +604,6 @@
             { id: 'gallery', name: 'Galeria', color: '#ec4899', icon: 'M22 16V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L16 11l4 5H8l3-4zM2 6v14c0 1.1.9 2 2 2h14v-2H4V6H2z' },
             { id: 'music', name: 'Música', color: '#8b5cf6', icon: 'M12 3v9.28c-.47-.17-.97-.28-1.5-.28C8.01 12 6 14.01 6 16.5S8.01 21 10.5 21c2.31 0 4.2-1.75 4.45-4H15V6h4V3h-7z' },
             { id: 'settings', name: 'Configurações', color: '#6366f1', icon: 'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z' }
-        ];
-
-
-        const skills = [
-            { category: 'Frontend', items: [
-                { name: 'React', level: 90 },
-                { name: 'TypeScript', level: 85 },
-                { name: 'Tailwind CSS', level: 90 },
-                { name: 'Next.js', level: 80 }
-            ]},
-            { category: 'Backend', items: [
-                { name: 'Node.js', level: 85 },
-                { name: 'Python', level: 75 },
-                { name: 'PostgreSQL', level: 80 },
-                { name: 'MongoDB', level: 70 }
-            ]},
-            { category: 'Ferramentas', items: [
-                { name: 'Git', level: 90 },
-                { name: 'Docker', level: 75 },
-                { name: 'Figma', level: 85 },
-                { name: 'VS Code', level: 95 }
-            ]}
         ];
 
         const experiences = [
@@ -734,7 +773,7 @@
             setupEventListeners();
             updateMusicDisplay();
             
-            setTimeout(() => showNotification('Sistema', 'Bem-vindo ao seu portfólio!'), 2000);
+            setTimeout(() => showNotification('Sistema', 'Bem-vindo ao meu portfólio!'), 2000);
             setTimeout(() => showNotification('Clima', 'São Paulo: 24°, parcialmente nublado'), 5000);
         }
 
@@ -1161,5 +1200,6 @@
         }
         init();
     </script>
+    <script type="module" src="script"></script>
 </body>
 </html>
