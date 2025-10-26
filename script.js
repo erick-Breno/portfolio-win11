@@ -1,3 +1,13 @@
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.innerWidth > 768) {
+    // Tela maior - exibe Windows 11
+    window.portfolioInstance = new Windows11Portfolio();
+  } else {
+    // Tela menor - redireciona para Android
+    window.location.href = "android.html";
+  }
+});
+
 class Windows11Portfolio {
   constructor() {
     // Window Management
@@ -60,6 +70,98 @@ class Windows11Portfolio {
 
     this.init()
   }
+
+showTaskManager() {
+  this.openWindow("taskmanager");
+  this.updateTaskList();
+  this.initPerformanceCharts();
+}
+
+// Inicializa Chart.js e dados de CPU/RAM
+initPerformanceCharts() {
+  if (this.cpuChart && this.ramChart) return;
+
+  const cpuCtx = document.getElementById("cpuChart");
+  const ramCtx = document.getElementById("ramChart");
+  if (!cpuCtx || !ramCtx) return;
+
+  this.cpuData = Array(20).fill(0);
+  this.ramData = Array(20).fill(0);
+
+  this.cpuChart = new Chart(cpuCtx, {
+    type: "line",
+    data: {
+      labels: Array(20).fill(""),
+      datasets: [{
+        label: "CPU (%)",
+        data: this.cpuData,
+        borderColor: "#0078d4",
+        backgroundColor: "rgba(0,120,212,0.3)",
+        fill: true,
+        tension: 0.3,
+      }]
+    },
+    options: { scales: { y: { min: 0, max: 100 } }, animation: false, responsive: true }
+  });
+
+  this.ramChart = new Chart(ramCtx, {
+    type: "line",
+    data: {
+      labels: Array(20).fill(""),
+      datasets: [{
+        label: "Memória (%)",
+        data: this.ramData,
+        borderColor: "#107c10",
+        backgroundColor: "rgba(16,124,16,0.3)",
+        fill: true,
+        tension: 0.3,
+      }]
+    },
+    options: { scales: { y: { min: 0, max: 100 } }, animation: false, responsive: true }
+  });
+
+  // Atualização simulada
+  if (this.performanceInterval) clearInterval(this.performanceInterval);
+  this.performanceInterval = setInterval(() => this.updatePerformanceData(), 1500);
+}
+
+updatePerformanceData() {
+  const cpuUsage = Math.floor(Math.random() * 70 + 20); // Simulação
+  const ramUsage = Math.floor(Math.random() * 50 + 30); // Simulação
+  
+  this.cpuData.push(cpuUsage);
+  this.cpuData.shift();
+  this.ramData.push(ramUsage);
+  this.ramData.shift();
+
+  this.cpuChart.update();
+  this.ramChart.update();
+}
+
+// Atualiza a lista de apps em execução
+updateTaskList() {
+  const container = document.getElementById("task-list");
+  if (!container) return;
+
+  const windows = Array.from(this.windows.keys());
+  if (windows.length === 0) {
+    container.innerHTML = "<p>Nenhum aplicativo em execução.</p>";
+    return;
+  }
+
+  container.innerHTML = "";
+  windows.forEach(appId => {
+    const div = document.createElement("div");
+    div.className = "task-item";
+    const appName = document.querySelector(`[data-app='${appId}'] span`)?.textContent || appId;
+    div.innerHTML = `
+      <span>${appName}</span>
+      <button onclick="window.portfolioInstance?.closeWindow('${appId}')">Encerrar</button>
+    `;
+    container.appendChild(div);
+  });
+}
+
 // ========================================
 // TASKBAR SEARCH
 // ========================================
@@ -325,21 +427,38 @@ executeTaskbarSearch(query) {
   }
 
   maximizeWindow(appId) {
-    const win = this.windows.get(appId)
-    if (!win) return
-    if (win.isMaximized) {
-      win.element.classList.remove("maximized")
-      win.element.style.left = `${win.lastPos.x}px`
-      win.element.style.top = `${win.lastPos.y}px`
-      win.element.style.width = `${win.lastSize.width}px`
-      win.element.style.height = `${win.lastSize.height}px`
-    } else {
-      win.lastPos = { x: win.element.offsetLeft, y: win.element.offsetTop }
-      win.lastSize = { width: win.element.offsetWidth, height: win.element.offsetHeight }
-      win.element.classList.add("maximized")
-    }
-    win.isMaximized = !win.isMaximized
+  const win = this.windows.get(appId);
+  if (!win) return;
+  const el = win.element;
+
+  if (win.isMaximized) {
+    el.classList.remove("maximized");
+
+    // Restaura estado "flutuante"
+    el.style.position = "absolute";
+    el.style.left = `${win.lastPos.x}px`;
+    el.style.top = `${win.lastPos.y}px`;
+    el.style.width = `${win.lastSize.width}px`;
+    el.style.height = `${win.lastSize.height}px`;
+  } else {
+    // Usa valores reais da tela antes de maximizar
+    const rect = el.getBoundingClientRect();
+    win.lastPos = { x: rect.left, y: rect.top };
+    win.lastSize = { width: rect.width, height: rect.height };
+
+    // Maximiza
+    el.classList.add("maximized");
+    el.style.position = "fixed";
+    el.style.left = "0px";
+    el.style.top = "0px";
+    el.style.width = "100vw";
+    el.style.height = "100vh";
   }
+
+  win.isMaximized = !win.isMaximized;
+}
+
+
 
   focusWindow(appId) {
     if (!this.windows.has(appId) || this.activeApp === appId) return
@@ -402,6 +521,12 @@ executeTaskbarSearch(query) {
       this.closeNotificationPanel()
       this.closePowerMenu()
     }
+    // Atalho Alt + R para o Gerenciador de Tarefas
+    if (e.altKey && e.key.toLowerCase() === "l") {
+      e.preventDefault();
+      this.showTaskManager();
+    }
+
   }
 
   // 4. UI & TASKBAR

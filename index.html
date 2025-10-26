@@ -7,6 +7,7 @@
     <link rel="shortcut icon" href="https://portfolio-erickbreno.vercel.app/imgs/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <!-- Boot Screen -->
@@ -735,6 +736,31 @@
                     </div>
                 </div>
             </div>
+            <!-- Task Manager Window -->
+            <div class="window" id="taskmanager-window" data-app="taskmanager">
+            <div class="window-header">
+                <div class="window-title">
+                <i class="fas fa-tasks"></i>
+                <span>Gerenciador de Tarefas</span>
+                </div>
+                <div class="window-controls">
+                <button class="control-btn minimize"><i class="fas fa-minus"></i></button>
+                <button class="control-btn maximize"><i class="fas fa-expand"></i></button>
+                <button class="control-btn close"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+
+            <div class="window-content">
+                <h3>Desempenho do Sistema</h3>
+                <div class="charts-container">
+                <canvas id="cpuChart"></canvas>
+                <canvas id="ramChart"></canvas>
+                </div>
+                <h3>Aplicativos em Execução</h3>
+                <div id="task-list"></div>
+            </div>
+            </div>
+
 
             <!-- Calculator Window -->
             <div class="window" id="calculator-window" data-app="calculator">
@@ -1327,6 +1353,7 @@ Experimente as funcionalidades!</textarea>
                 </div>
             </div>
         </div>
+    
 
         <!-- Start Menu -->
         <div class="start-menu" id="startMenu">
@@ -1470,9 +1497,7 @@ Experimente as funcionalidades!</textarea>
   emailjs.init({ publicKey: 'y1U99Kd1N_jNMEQWb' });
 </script>
 
-<!-- scripts já existentes -->
 <script src="https://js-dos.com/6.22/current/js-dos.js"></script>
 <script type="module" src="script.js"></script>
-
 </body>
 </html>
