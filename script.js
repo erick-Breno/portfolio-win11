@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.portfolioInstance = new Windows11Portfolio();
   } else {
     // Tela menor - redireciona para Android
-    window.location.href = "android.html";
+    window.location.href = "Android.html";
   }
 });
 
