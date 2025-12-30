@@ -3133,7 +3133,7 @@ canvas {
 }
 
 .window.active {
-  animation: fadeIn 0.3s ease;
+  animation: fadeIn 0.03s ease;
 }
 
 .start-menu.active,
