@@ -488,7 +488,7 @@ body {
   overflow: hidden;
   resize: both;
   z-index: 100; /* Manter z-index base das janelas em 100 */
-  transition: all 0.15s ease;
+  transition: all 0.08s ease;
 }
 
 .window.active {
