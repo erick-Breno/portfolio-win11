@@ -1,10 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
-  if (window.innerWidth > 768) {
-    // Tela maior - exibe Windows 11
-    window.portfolioInstance = new Windows11Portfolio();
-  } else {
+  if (window.innerWidth < 768) {
+    
     // Tela menor - redireciona para Android
     window.location.href = "Android.html";
+  } else {
+    // Tela maior - exibe Windows 11
+    window.portfolioInstance = new Windows11Portfolio();
   }
 });
 
