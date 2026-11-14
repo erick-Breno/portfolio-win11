@@ -2,60 +2,50 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="android.css">
-    <title>Portfólio Android</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
 
+    
+    <title>Portfólio Android</title>
 </head>
 <body>
     <div class="phone-container">
+        <!-- PLAYER DO YOUTUBE INVISÍVEL -->
+        <div style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;">
+            <div id="ytplayer"></div>
+        </div>
+
         <!-- Lock Screen -->
         <div class="lock-screen" id="lockScreen">
             <div class="lock-time" id="lockTime">00:00</div>
             <div class="lock-date" id="lockDate">Domingo, 26 de outubro</div>
             <div class="lock-icon">
-                <svg viewBox="0 0 24 24">
-                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
-                </svg>
+                <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
             </div>
             <div class="lock-hint">Digite o PIN para desbloquear</div>
             <div class="pin-input" id="pinInput">
-                <div class="pin-dot"></div>
-                <div class="pin-dot"></div>
-                <div class="pin-dot"></div>
-                <div class="pin-dot"></div>
+                <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
             </div>
             <div class="pin-pad">
-                <button class="pin-button" onclick="enterPin('1')">1</button>
-                <button class="pin-button" onclick="enterPin('2')">2</button>
-                <button class="pin-button" onclick="enterPin('3')">3</button>
-                <button class="pin-button" onclick="enterPin('4')">4</button>
-                <button class="pin-button" onclick="enterPin('5')">5</button>
-                <button class="pin-button" onclick="enterPin('6')">6</button>
-                <button class="pin-button" onclick="enterPin('7')">7</button>
-                <button class="pin-button" onclick="enterPin('8')">8</button>
-                <button class="pin-button" onclick="enterPin('9')">9</button>
-                <button class="pin-button" onclick="clearPin()">⌫</button>
-                <button class="pin-button" onclick="enterPin('0')">0</button>
-                <button class="pin-button"></button>
+                <button class="pin-button" onclick="enterPin('1')">1</button><button class="pin-button" onclick="enterPin('2')">2</button><button class="pin-button" onclick="enterPin('3')">3</button>
+                <button class="pin-button" onclick="enterPin('4')">4</button><button class="pin-button" onclick="enterPin('5')">5</button><button class="pin-button" onclick="enterPin('6')">6</button>
+                <button class="pin-button" onclick="enterPin('7')">7</button><button class="pin-button" onclick="enterPin('8')">8</button><button class="pin-button" onclick="enterPin('9')">9</button>
+                <button class="pin-button" onclick="clearPin()">⌫</button><button class="pin-button" onclick="enterPin('0')">0</button><button class="pin-button"></button>
             </div>
             <div style="color: rgba(255, 255, 255, 0.5); font-size: 14px;">PIN padrão: 1234</div>
         </div>
 
         <!-- Status Bar -->
         <div class="status-bar" onclick="toggleNotifications()">
-            <div id="clock" style="font-size: 20px;">00:00</div>
-            <div class="status-icons">
-                <span>📶</span>
-                <span>📡</span>
-                <span id="batteryIcon">🔋</span>
-            </div>
+            <div id="clock">00:00</div>
+            <div class="status-icons"><span>📶</span><span>📡</span><span id="batteryIcon">🔋</span></div>
         </div>
 
-        <!-- Notification Panel -->
         <div class="notification-panel" id="notificationPanel">
             <div id="notificationsList"></div>
         </div>
@@ -64,32 +54,20 @@
         <div class="screen-container" id="screenContainer">
             <!-- Home Screen -->
             <div id="homeScreen" class="home-screen">
-                <!-- Weather Widget -->
                 <div class="weather-widget">
                     <div class="weather-main">
-                        <div>
-                            <div class="weather-temp" id="weatherTemp">24°</div>
-                            <div>São Paulo</div>
-                        </div>
+                        <div><div class="weather-temp" id="weatherTemp">24°</div><div>Açailândia, MA</div></div>
                         <div class="weather-icon">🌤️</div>
-                    </div>
-                    <div class="weather-info">
-                        <span>💧 65%</span>
-                        <span>💨 12 km/h</span>
-                        <span>☁️ Parcialmente nublado</span>
                     </div>
                 </div>
 
-                <!-- Search Bar -->
                 <div class="search-bar">
-                    <svg class="search-icon" viewBox="0 0 24 24">
-                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-                    </svg>
+                    <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
                     <input type="text" placeholder="Buscar apps..." id="searchInput" oninput="filterApps(this.value)">
                 </div>
 
                 <div class="home-header">
-                    <h1>Portfólio</h1>
+                    <h1>Portfólio Android</h1>
                     <p>Toque em um app para explorar</p>
                 </div>
                 <div class="apps-grid" id="appsGrid"></div>
@@ -98,184 +76,90 @@
             <!-- About App -->
             <div id="aboutApp" class="app-screen">
                 <div class="app-header" style="background: linear-gradient(135deg, #22c55e, #16a34a);">
-                    <h1>Sobre</h1>
-                    <p>Conheça mais sobre mim</p>
+                    <h1>Sobre Mim</h1>
+                    <p>Erick Breno de Morais</p>
                 </div>
-                <div class="app-content" id="aboutContent">
+                <div class="app-content">
                     <div class="card">
-                        <h2 style="color: #22c55e;">👋 Sobre Mim</h2>
-                        <p>Desenvolvedor Full Stack apaixonado por tecnologia e inovação, com mais de 1 anos de experiência criando soluções digitais que impactam positivamente a vida das pessoas. Combino conhecimento técnico com visão criativa.</p>
-                            <p>Cursando ensino Técnico em informatico no IFMA campus açailândia. Acredito que a tecnologia deve ser acessível e intuitiva, por isso dedico especial atenção à experiência do usuário em todos os meus projetos.</p>
+                        <h2 style="color: #22c55e;">👋 Biografia</h2>
+                        <p>Desenvolvedor Web apaixonado por tecnologia e inovação, com experiência em criar soluções digitais que impactam positivamente a vida das pessoas. Combino conhecimento técnico com visão criativa.</p>
+                        <p>Cursando ensino Técnico em informática no IFMA campus Açailândia. Acredito que a tecnologia deve ser acessível e intuitiva, por isso dedico especial atenção à experiência do usuário.</p>
                     </div>
                     <div class="card">
                         <h2 style="color: #22c55e;">🎯 Interesses</h2>
                         <div class="tags">
-                            <span class="tag">UI/UX Design</span>
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">Node.js</span>
-                            <span class="tag">Animações</span>
-                            <span class="tag">Mobile</span>
+                            <span class="tag">UI/UX Design</span><span class="tag">JavaScript</span>
+                            <span class="tag">Python</span><span class="tag">Mobile</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Projects App -->
+            <!-- Projetos App -->
             <div id="projectsApp" class="app-screen">
                 <div class="app-header" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
                     <h1>Projetos</h1>
-                    <p>Trabalhos recentes e destaques</p>
+                    <p>Meus melhores trabalhos</p>
                 </div>
-                <div class="projects-grid">
-                            <!-- Bikcraft -->
-                            <div class="project-card" data-category="web">
-                                <div class="project-image">
-                                    <img src="projetos/projeto-4.png" alt="">
+                <div class="app-content">
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <div class="project-image"><img src="projetos/projeto-4.png" alt="Bikcraft"></div>
+                            <div class="project-info">
+                                <div class="project-header">
+                                    <h3>Bikcraft</h3><span class="status completed">Concluído</span>
                                 </div>
-                                <div class="project-info">
-                                    <div class="project-header">
-                                    <h3>Bikcraft</h3>
-                                    <span class="status completed">Concluído</span>
-                                    </div>
-                                    <p>Site completo para fabricante de bicicletas, totalmente funcional.</p>
-                                    <div class="tech-stack">
-                                    <span class="tech-tag">HTML</span>
-                                    <span class="tech-tag">CSS</span>
-                                    <span class="tech-tag">JavaScript</span>
-                                    </div>
-                                    <div class="project-actions">
-                                    <button class="btn-secondary">
-                                        <i class="fas fa-external-link-alt"></i> 
-                                        <a href="https://bickcraftr.netlify.app/" target="_blank">Demo</a>
-                                    </button>
-                                    </div>
-                                </div>
+                                <p>Site completo para fabricante de bicicletas.</p>
+                                <div class="tech-stack"><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JS</span></div>
+                                <a href="https://bickcraftr.netlify.app/" target="_blank" class="btn-secondary">
+                                    <i class="fas fa-external-link-alt"></i> Abrir Projeto
+                                </a>
                             </div>
+                        </div>
 
-                            <!-- Skybus -->
-                            <div class="project-card" data-category="web">
-                                <div class="project-image">
-                                    <img src="projetos/projeto-3.png" alt="">
+                        <div class="project-card">
+                            <div class="project-image"><img src="projetos/projeto-3.png" alt="Skybus"></div>
+                            <div class="project-info">
+                                <div class="project-header">
+                                    <h3>Skybus</h3><span class="status completed">Concluído</span>
                                 </div>
-                                <div class="project-info">
-                                    <div class="project-header">
-                                        <h3>Skybus</h3>
-                                        <span class="status completed">Concluído</span>
-                                    </div>
-                                        <p>Landing Page para empresa de viagens.</p>
-                                    <div class="tech-stack">
-                                        <span class="tech-tag">HTML</span>
-                                        <span class="tech-tag">CSS</span>
-                                        <span class="tech-tag">JavaScript</span>
-                                    </div>
-                                    <div class="project-actions">
-                                        <button class="btn-secondary">
-                                            <i class="fas fa-external-link-alt"></i> 
-                                            <a href="https://viagemexpert.netlify.app//">Demo</a>
-                                        </button>
-                                    </div>
-                                </div>
+                                <p>Landing Page para empresa de viagens.</p>
+                                <div class="tech-stack"><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span></div>
+                                <a href="https://viagemexpert.netlify.app/" target="_blank" class="btn-secondary">
+                                    <i class="fas fa-external-link-alt"></i> Abrir Projeto
+                                </a>
                             </div>
+                        </div>
 
-                            <!-- fighterss -->
-                            <div class="project-card" data-category="web">
-                                <div class="project-image">
-                                    <img src="projetos/projeto-1.png" alt="">
+                        <div class="project-card">
+                            <div class="project-image"><img src="projetos/projeto-1.png" alt="Fighterss"></div>
+                            <div class="project-info">
+                                <div class="project-header">
+                                    <h3>Fighterss</h3><span class="status completed">Concluído</span>
                                 </div>
-                                <div class="project-info">
-                                    <div class="project-header">
-                                        <h3>fighterss</h3>
-                                        <span class="status completed">Concluído</span>
-                                    </div>
-                                        <p>Site para eventos de artes marciais.</p>
-                                    <div class="tech-stack">
-                                        <span class="tech-tag">HTML</span>
-                                        <span class="tech-tag">CSS</span>
-                                        <span class="tech-tag">JavaScript</span>
-                                    </div>
-                                    <div class="project-actions">
-                                        <button class="btn-secondary">
-                                            <i class="fas fa-external-link-alt"></i>
-                                            <a href="https://fighterss.netlify.app/">Demo</a>
-                                        </button>
-                                    </div>
-                                </div>
+                                <p>Site para eventos de artes marciais.</p>
+                                <div class="tech-stack"><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JS</span></div>
+                                <a href="https://fighterss.netlify.app/" target="_blank" class="btn-secondary">
+                                    <i class="fas fa-external-link-alt"></i> Abrir Projeto
+                                </a>
                             </div>
+                        </div>
 
-                            <!-- Animais JS -->
-                            <div class="project-card" data-category="web">
-                                <div class="project-image">
-                                    <img src="projetos/projeto-5.png" alt="">
+                        <div class="project-card">
+                            <div class="project-image"><img src="projetos/projeto-5.png" alt="Animais JS"></div>
+                            <div class="project-info">
+                                <div class="project-header">
+                                    <h3>Animais JS</h3><span class="status completed">Concluído</span>
                                 </div>
-                                <div class="project-info">
-                                    <div class="project-header">
-                                        <h3>Animais JS</h3>
-                                        <span class="status completed">Concluído</span>
-                                    </div>
-                                        <p>Efeitos de DOM com JavaScript.</p>
-                                    <div class="tech-stack">
-                                        <span class="tech-tag">HTML</span>
-                                        <span class="tech-tag">CSS</span>
-                                        <span class="tech-tag">JavaScript</span>
-                                    </div>
-                                    <div class="project-actions">
-                                        <button class="btn-secondary">
-                                            <i class="fas fa-external-link-alt"></i>
-                                            <a href="https://ursi.netlify.app/">Demo</a>
-                                        </button>
-                                    </div>
-                                </div>
+                                <p>Efeitos de DOM com JavaScript.</p>
+                                <div class="tech-stack"><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JS</span></div>
+                                <a href="https://ursi.netlify.app/" target="_blank" class="btn-secondary">
+                                    <i class="fas fa-external-link-alt"></i> Abrir Projeto
+                                </a>
                             </div>
-
-                            <!-- monsters -->
-                            <div class="project-card" data-category="web">
-                                <div class="project-image">
-                                    <img src="projetos/projeto-8.png" alt="">
-                                </div>
-                                <div class="project-info">
-                                    <div class="project-header">
-                                        <h3>monsters</h3>
-                                        <span class="status completed">Concluído</span>
-                                    </div>
-                                    <p>Landing de cursos focados em saúde.</p>
-                                    <div class="tech-stack">
-                                        <span class="tech-tag">HTML</span>
-                                        <span class="tech-tag">CSS</span>
-                                        <span class="tech-tag">JavaScript</span>
-                                    </div>
-                                    <div class="project-actions">
-                                        <button class="btn-secondary">
-                                            <i class="fas fa-external-link-alt"></i>
-                                            <a href="https://monsther.netlify.app/">Demo</a>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                            <!--Antigo portfolio-->
-                            <div class="project-card" data-category="web">
-                                <div class="project-image">
-                                    <img src="projetos/Portfolio.jpeg" alt="">
-                                </div>
-                                <div class="project-info">
-                                    <div class="project-header">
-                                        <h3>Portfolio</h3>
-                                        <span class="status completed">Concluído</span>
-                                    </div>
-                                    <p>Antigo Portfolio.</p>
-                                    <div class="tech-stack">
-                                        <span class="tech-tag">HTML</span>
-                                        <span class="tech-tag">CSS</span>
-                                        <span class="tech-tag">JavaScript</span>
-                                    </div>
-                                    <div class="project-actions">
-                                        <button class="btn-secondary">
-                                            <i class="fas fa-external-link-alt"></i>
-                                            <a href="https://portfolio-erickbreno.netlify.app/">Demo</a>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
+                        </div>
                     </div>
+                </div>
             </div>
 
             <!-- Skills App -->
@@ -284,94 +168,77 @@
                     <h1>Habilidades</h1>
                     <p>Tecnologias e ferramentas</p>
                 </div>
-                <div class="skills-overview">
-                    <div class="skill-summary">
-                        <div class="summary-item">
-                            <h3>Frontend</h3>
-                            <div class="summary-score">72%</div>
+                <div class="app-content">
+                    <div class="skills-overview">
+                        <div class="skill-summary">
+                            <div class="summary-item"><h3>Front</h3><div class="summary-score">72%</div></div>
+                            <div class="summary-item"><h3>Back</h3><div class="summary-score">53%</div></div>
+                            <div class="summary-item"><h3>Mobile</h3><div class="summary-score">48%</div></div>
                         </div>
-                        <div class="summary-item">
-                            <h3>Backend</h3>
-                            <div class="summary-score">53%</div>
+                    </div>
+                    <div class="skills-detailed">
+                        <div class="skill-category-detailed">
+                            <h3><i class="fas fa-desktop"></i> Frontend</h3>
+                            <div class="skill-item-detailed">
+                                <div class="skill-info">
+                                    <span class="skill-name">React.js</span>
+                                    <span class="skill-level">Básico</span>
+                                    <span class="skill-percentage">40%</span>
+                                </div>
+                                <div class="skill-bar"><div class="skill-progress" style="width: 40%;"></div></div>
+                                <div class="skill-experience">1 ano • 2 projetos</div>
+                            </div>
                         </div>
-                        <div class="summary-item">
-                            <h3>Mobile</h3>
-                            <div class="summary-score">48%</div>
+                        <div class="skill-category-detailed">
+                            <h3><i class="fas fa-server"></i> Backend</h3>
+                            <div class="skill-item-detailed">
+                                <div class="skill-info">
+                                    <span class="skill-name">Node.js</span>
+                                    <span class="skill-level">Intermediário</span>
+                                    <span class="skill-percentage">60%</span>
+                                </div>
+                                <div class="skill-bar"><div class="skill-progress" style="width: 60%;"></div></div>
+                                <div class="skill-experience">1 ano • 4+ projetos</div>
+                            </div>
+                            <div class="skill-item-detailed">
+                                <div class="skill-info">
+                                    <span class="skill-name">Python</span>
+                                    <span class="skill-level">Avançado</span>
+                                    <span class="skill-percentage">87%</span>
+                                </div>
+                                <div class="skill-bar"><div class="skill-progress" style="width: 87%;"></div></div>
+                                <div class="skill-experience">2+ anos • 35+ projetos</div>
+                            </div>
                         </div>
                     </div>
                 </div>
-                    
-                    <div class="skills-detailed">
-                        <div class="skill-category-detailed">
-                            <h3><i class="fas fa-desktop"></i> Frontend Development</h3>
-                            <div class="skills-list-detailed">
-                                <div class="skill-item-detailed">
-                                    <div class="skill-info">
-                                        <span class="skill-name">React.js</span>
-                                        <span class="skill-level">Basico</span>
-                                        <span class="skill-percentage">40%</span>
-                                    </div>
-                                    <div class="skill-bar">
-                                        <div class="skill-progress" data-width="50"></div>
-                                    </div>
-                                    <div class="skill-experience">1 ano • 2 projetos</div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="skill-category-detailed">
-                            <h3><i class="fas fa-server"></i> Backend Development</h3>
-                            <div class="skills-list-detailed">
-                                <div class="skill-item-detailed">
-                                    <div class="skill-info">
-                                        <span class="skill-name">Node.js</span>
-                                        <span class="skill-level">Intermediario</span>
-                                        <span class="skill-percentage">60%</span>
-                                    </div>
-                                    <div class="skill-bar">
-                                        <div class="skill-progress" data-width="60"></div>
-                                    </div>
-                                    <div class="skill-experience">1 ano • 4+ projetos</div>
-                                </div>
-                                <div class="skill-item-detailed">
-                                    <div class="skill-info">
-                                        <span class="skill-name">Python</span>
-                                        <span class="skill-level">Intermediario/span>
-                                        <span class="skill-percentage">87%</span>
-                                    </div>
-                                    <div class="skill-bar">
-                                        <div class="skill-progress" data-width="87"></div>
-                                    </div>
-                                    <div class="skill-experience">2+ anos • 35+ projetos</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
             </div>
+
             <!-- Experience App -->
             <div id="experienceApp" class="app-screen">
                 <div class="app-header" style="background: linear-gradient(135deg, #a855f7, #9333ea);">
                     <h1>Experiência</h1>
-                    <p>Trajetória profissional</p>
+                    <p>Trajetória acadêmica e profissional</p>
                 </div>
-                <div class="experience-timeline">
-                    <div class="timeline-item">
-                        <h3>IFMA — Campus Açailândia</h3>
-                        <h4>Desenvolvedor de Software (Projeto Acadêmico)</h4>
-                        <span class="experience-dates">[2025] – [2025]</span>
-                        <ul>
-                            <li>Desenvolvi um sistema para gestão de cooperativa de catadores, incluindo controle de estoque e geração de relatórios detalhados.</li>
-                            <li>Tecnologias: Java, NetBeans, SQLite.</li>
-                        </ul>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <h3>IFMA — Campus Açailândia</h3>
-                            <h4>Desenvolvedor FullStack (Projeto Acadêmico)</h4>
-                            <span class="experience-dates">[2025] – [2025]</span>
+                <div class="app-content">
+                    <div class="card">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"><svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg></div>
+                            <h3 style="color: #a855f7;">Dev. de Software</h3>
+                            <h4>IFMA — Campus Açailândia</h4>
+                            <p style="font-size: 12px; color: #999; margin-bottom: 5px;">[2025] – [2025]</p>
                             <ul>
-                                <li>Construí uma plataforma web informativa com ênfase em boas práticas de UI/UX, acessibilidade e responsividade.</li>
+                                <li>Sistema para gestão de cooperativa de catadores, incluindo controle de estoque.</li>
+                                <li>Tecnologias: Java, NetBeans, SQLite.</li>
+                            </ul>
+                        </div>
+                        <div class="timeline-item" style="margin-bottom:0;">
+                            <div class="timeline-dot"><svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg></div>
+                            <h3 style="color: #a855f7;">Dev. FullStack</h3>
+                            <h4>IFMA — Campus Açailândia</h4>
+                            <p style="font-size: 12px; color: #999; margin-bottom: 5px;">[2025] – [2025]</p>
+                            <ul>
+                                <li>Plataforma web informativa com ênfase em boas práticas de UI/UX.</li>
                                 <li>Tecnologias: HTML, CSS, JavaScript.</li>
                             </ul>
                         </div>
@@ -385,119 +252,97 @@
                     <h1>Contato</h1>
                     <p>Vamos conversar!</p>
                 </div>
-                <div class="app-content" id="contactContent">
+                <div class="app-content">
                     <div class="card">
                         <h2 style="color: #14b8a6;">📬 Informações de Contato</h2>
-                        <div class="contact-info">
-                            <div class="contact-icon">
-                                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        
+                        <a href="mailto:erickbreno128@gmail.com" class="contact-link-wrapper">
+                            <div class="contact-info">
+                                <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+                                <div class="contact-text-group">
+                                    <p style="font-size: 11px; color: #999; margin: 0;">Tocar para enviar Email</p>
+                                    <p style="margin: 0; font-weight: 500;">erickbreno128@gmail.com</p>
+                                </div>
                             </div>
-                            <div>
-                                <p style="font-size: 12px; color: #999; margin: 0;">Email</p>
-                                <p style="margin: 0;">erickbreno128@gmail.com</p>
+                        </a>
+                        
+                        <a href="https://wa.me/5599991034431?text=Ol%C3%A1%2C%20vim%20pelo%20seu%20portfolio." target="_blank" class="contact-link-wrapper">
+                            <div class="contact-info">
+                                <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+                                <div class="contact-text-group">
+                                    <p style="font-size: 11px; color: #999; margin: 0;">Tocar para abrir o WhatsApp</p>
+                                    <p style="margin: 0; font-weight: 500;">+55 (99) 99103-4431</p>
+                                </div>
                             </div>
-                        </div>
-                        <div class="contact-info">
-                            <div class="contact-icon">
-                                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                            </div>
-                            <div>
-                                <p style="font-size: 12px; color: #999; margin: 0;">Telefone</p>
-                                <p style="margin: 0;">+55 (99) 99103-4431</p>
-                            </div>
-                        </div>
-                        <div class="contact-info">
-                            <div class="contact-icon">
-                                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            </div>
-                            <div>
-                                <p style="font-size: 12px; color: #999; margin: 0;">Localização</p>
-                                <p style="margin: 0;">Açailândia, MA</p>
+                        </a>
+
+                        <div class="contact-info" style="cursor: default; margin-bottom: 0;">
+                            <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+                            <div class="contact-text-group">
+                                <p style="font-size: 11px; color: #999; margin: 0;">Localização</p>
+                                <p style="margin: 0; font-weight: 500;">Açailândia, MA</p>
                             </div>
                         </div>
                     </div>
+                    
                     <div class="card">
-                        <h2 style="color: #14b8a6;">✉️ Envie uma Mensagem</h2>
+                        <h2 style="color: #14b8a6;">✉️ Enviar Mensagem</h2>
                         <form id="contactForm">
-                            <input type="text" placeholder="Seu nome" required>
-                            <input type="email" placeholder="Seu email" required>
-                            <input type="text" placeholder="Assunto" required>
-                            <textarea rows="4" placeholder="Sua mensagem" required></textarea>
+                            <input type="text" name="name" placeholder="Seu nome" required>
+                            <input type="email" name="email" placeholder="Seu email" required>
+                            <input type="text" name="subject" placeholder="Assunto" required>
+                            <textarea rows="4" name="message" placeholder="Sua mensagem" required></textarea>
                             <button type="submit" class="primary">Enviar Mensagem</button>
                         </form>
                     </div>
                 </div>
             </div>
 
-            <!-- Browser App -->
-            <div id="browserApp" class="app-screen">
-                <div class="browser-toolbar" id="browserToolbar">
-                    <button id="browserBack">
-                        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-                    </button>
-                    <button id="browserForward">
-                        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
-                    </button>
-                    <button id="browserRefresh">
-                        <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-                    </button>
-                    <input type="url" class="url-bar" id="urlBar" placeholder="Digite uma URL..." value="https://www.google.com">
-                    <button id="browserGo">
-                        <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
-                    </button>
+            <!-- Music Player App (YOUTUBE API COM AS 4 MÚSICAS) -->
+            <div id="musicApp" class="app-screen">
+                <div class="app-header" style="background: linear-gradient(135deg, #8b5cf6, #6366f1);">
+                    <h1>Música</h1>
+                    <p>Player Streaming</p>
                 </div>
-                <iframe id="browserFrame" class="browser-iframe" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+                <div class="app-content" id="musicContent">
+                    <div class="card music-player">
+                        <div class="album-art" id="albumArt">🎵</div>
+                        <div class="song-info">
+                            <div class="song-title" id="songTitle">Carregando...</div>
+                            <div class="song-artist" id="songArtist">Aguarde a API...</div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                        </div>
+                        <div class="progress-time">
+                            <span id="currentTime">0:00</span>
+                            <span id="duration">0:00</span>
+                        </div>
+                        <div class="player-controls">
+                            <button class="control-btn" onclick="previousSong()">
+                                <svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                            </button>
+                            <button class="control-btn play-pause" onclick="togglePlay()">
+                                <svg width="32" height="32" viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg>
+                            </button>
+                            <button class="control-btn" onclick="nextSong()">
+                                <svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Gallery App -->
             <div id="galleryApp" class="app-screen">
                 <div class="app-header" style="background: linear-gradient(135deg, #ec4899, #be185d);">
                     <h1>Galeria</h1>
-                    <p>Fotos e imagens</p>
+                    <p>Capturas dos projetos</p>
                 </div>
-                <div class="app-content" id="galleryContent">
+                <div class="app-content">
                     <div class="gallery-grid" id="galleryGrid"></div>
-                </div>
-            </div>
-
-            <!-- Music Player App -->
-            <div id="musicApp" class="app-screen">
-                <div class="app-header" style="background: linear-gradient(135deg, #8b5cf6, #6366f1);">
-                    <h1>Música</h1>
-                    <p>Player de música</p>
-                </div>
-                <div class="app-content" id="musicContent">
-                    <div class="card music-player">
-                        <div class="album-art" id="albumArt">🎵</div>
-                        <div class="song-info">
-                            <div class="song-title" id="songTitle">Nome da Música</div>
-                            <div class="song-artist" id="songArtist">Artista</div>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" id="progressFill"></div>
-                        </div>
-                        <div class="progress-time">
-                            <span id="currentTime">0:00</span>
-                            <span id="duration">3:45</span>
-                        </div>
-                        <div class="player-controls">
-                            <button class="control-btn" onclick="previousSong()">
-                                <svg width="32" height="32" viewBox="0 0 24 24">
-                                    <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
-                                </svg>
-                            </button>
-                            <button class="control-btn play-pause" onclick="togglePlay()">
-                                <svg width="32" height="32" viewBox="0 0 24 24" id="playIcon">
-                                    <path d="M8 5v14l11-7z"/>
-                                </svg>
-                            </button>
-                            <button class="control-btn" onclick="nextSong()">
-                                <svg width="32" height="32" viewBox="0 0 24 24">
-                                    <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
                 </div>
             </div>
 
@@ -507,88 +352,60 @@
                     <h1>Configurações</h1>
                     <p>Personalize seu sistema</p>
                 </div>
-                <div class="app-content" id="settingsContent">
+                <div class="app-content">
                     <div class="card">
                         <h2 style="color: #6366f1;">🎨 Papel de Parede</h2>
-                        <p style="margin-bottom: 16px;">Escolha um papel de parede para a tela inicial</p>
                         <div class="wallpaper-grid" id="wallpaperGrid"></div>
                     </div>
-                    
                     <div class="card">
                         <h2 style="color: #6366f1;">📱 Display</h2>
-                        <div class="settings-item">
-                            <span class="settings-item-label">Brilho Automático</span>
-                            <div class="toggle-switch" id="autoBrightness" onclick="toggleSetting(this)"></div>
-                        </div>
                         <div class="settings-item">
                             <span class="settings-item-label">Modo Escuro</span>
                             <div class="toggle-switch" id="darkMode" onclick="toggleDarkMode()"></div>
                         </div>
                     </div>
-
-                    <div class="card">
-                        <h2 style="color: #6366f1;">🔔 Sistema</h2>
-                        <div class="settings-item">
-                            <span class="settings-item-label">Vibração</span>
-                            <div class="toggle-switch active" id="vibration" onclick="toggleSetting(this)"></div>
-                        </div>
-                        <div class="settings-item">
-                            <span class="settings-item-label">Sons do Sistema</span>
-                            <div class="toggle-switch active" id="systemSounds" onclick="toggleSetting(this)"></div>
-                        </div>
-                        <div class="settings-item">
-                            <span class="settings-item-label">Notificações</span>
-                            <div class="toggle-switch active" id="notifications" onclick="toggleSetting(this)"></div>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <h2 style="color: #6366f1;">ℹ️ Sobre</h2>
-                        <p style="margin: 4px 0; color: #999; font-size: 14px;">Versão do Sistema: Android Portfolio 2.0</p>
-                        <p style="margin: 4px 0; color: #999; font-size: 14px;">Build: 2025.10.26</p>
-                        <p style="margin: 4px 0; color: #999; font-size: 14px;">Desenvolvedor: Erick Breno</p>
-                    </div>
                 </div>
             </div>
 
-            <!-- Recent Apps Screen -->
+            <!-- Browser App -->
+            <div id="browserApp" class="app-screen">
+                <div class="browser-toolbar" id="browserToolbar">
+                    <button id="browserBack" onclick="browserBack()"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+                    <button id="browserForward" onclick="browserForward()"><svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></button>
+                    <button id="browserRefresh" onclick="browserRefresh()"><svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
+                    <input type="url" class="url-bar" id="urlBar" placeholder="URL..." value="https://portfolio.erickbreno.dev">
+                    <button id="browserGo" onclick="loadBrowserUrl(document.getElementById('urlBar').value)"><svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+                </div>
+                <iframe id="browserFrame" class="browser-iframe" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+            </div>
+
+            <!-- Menu de Recentes -->
             <div id="recentApps" class="recent-apps">
                 <div class="recent-apps-header">Apps Recentes</div>
                 <div id="recentAppsList"></div>
             </div>
         </div>
 
-        <!-- Gallery Modal -->
         <div class="gallery-modal" id="galleryModal" onclick="closeGalleryModal()">
-            <button class="gallery-close">
-                <svg viewBox="0 0 24 24">
-                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-                </svg>
-            </button>
+            <button class="gallery-close"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
             <img id="galleryModalImage" src="" alt="">
         </div>
 
-        <!-- Navigation Bar -->
         <div class="nav-bar">
-            <button class="nav-button" id="navBack" onclick="goBack()">
-                <svg viewBox="0 0 24 24">
-                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
-                </svg>
-            </button>
-            <button class="nav-button" id="navHome" onclick="goHome()">
-                <svg viewBox="0 0 24 24">
-                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
-                </svg>
-            </button>
-            <button class="nav-button" id="navRecent" onclick="toggleRecent()">
-                <svg viewBox="0 0 24 24">
-                    <rect x="3" y="3" width="18" height="18" rx="2"/>
-                </svg>
-            </button>
+            <button class="nav-button" id="navBack" onclick="goBack()"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+            <button class="nav-button" id="navHome" onclick="goHome()"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></button>
+            <button class="nav-button" id="navRecent" onclick="toggleRecent()"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></button>
         </div>
     </div>
 
+    <!-- O iframe que realmente tocará o YouTube no fundo -->
+    <div style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; pointer-events: none;">
+        <iframe id="ytFakePlayer" width="10" height="10" frameborder="0" allow="autoplay"></iframe>
+    </div>
+
     <script>
+        emailjs.init({ publicKey: 'y1U99Kd1N_jNMEQWb' });
+
         let currentApp = null;
         let recentApps = [];
         let browserHistory = [];
@@ -598,10 +415,6 @@
         let isLocked = true;
         let pinInput = '';
         const correctPin = '1234';
-        let isPlaying = false;
-        let currentSongIndex = 0;
-        let currentTime = 0;
-        let musicInterval = null;
         let notifications = [];
         let notificationsPanelOpen = false;
 
@@ -610,250 +423,185 @@
             { id: 'ocean', gradient: 'linear-gradient(135deg, #0ea5e9 0%, #06b6d4 50%, #14b8a6 100%)' },
             { id: 'sunset', gradient: 'linear-gradient(135deg, #f97316 0%, #ef4444 50%, #ec4899 100%)' },
             { id: 'forest', gradient: 'linear-gradient(135deg, #22c55e 0%, #84cc16 50%, #eab308 100%)' },
-            { id: 'night', gradient: 'linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%)' },
-            { id: 'purple', gradient: 'linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #c026d3 100%)' },
-            { id: 'aurora', gradient: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%)' },
-            { id: 'fire', gradient: 'linear-gradient(135deg, #dc2626 0%, #f97316 50%, #fbbf24 100%)' }
+            { id: 'night', gradient: 'linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%)' }
         ];
 
         const apps = [
-            { id: 'about', name: 'Sobre', color: '#22c55e', icon: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z' },
+            { id: 'about', name: 'Sobre Mim', color: '#22c55e', icon: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z' },
             { id: 'projects', name: 'Projetos', color: '#3b82f6', icon: 'M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z' },
             { id: 'skills', name: 'Habilidades', color: '#f97316', icon: 'M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z' },
             { id: 'experience', name: 'Experiência', color: '#a855f7', icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z' },
-            { id: 'browser', name: 'Navegador', color: '#06b6d4', icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z' },
             { id: 'contact', name: 'Contato', color: '#14b8a6', icon: 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z' },
             { id: 'gallery', name: 'Galeria', color: '#ec4899', icon: 'M22 16V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L16 11l4 5H8l3-4zM2 6v14c0 1.1.9 2 2 2h14v-2H4V6H2z' },
             { id: 'music', name: 'Música', color: '#8b5cf6', icon: 'M12 3v9.28c-.47-.17-.97-.28-1.5-.28C8.01 12 6 14.01 6 16.5S8.01 21 10.5 21c2.31 0 4.2-1.75 4.45-4H15V6h4V3h-7z' },
-            { id: 'settings', name: 'Configurações', color: '#6366f1', icon: 'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z' }
-        ];
-
-        const experiences = [
-            {
-                company: 'Tech Company Inc.',
-                position: 'Senior Frontend Developer',
-                period: '2023 - Presente',
-                desc: 'Liderança técnica em projetos de larga escala usando React e TypeScript.',
-                achievements: [
-                    'Reduziu tempo de carregamento em 40%', 
-                    'Implementou arquitetura escalável', 
-                    'Mentorou 5 desenvolvedores júnior'
-                ]
-            },
-            {
-                company: 'Startup XYZ',
-                position: 'Full Stack Developer',
-                period: '2021 - 2023',
-                desc: 'Desenvolvimento de aplicações web e mobile do zero.',
-                achievements: [
-                    'Desenvolveu MVP em 3 meses', 
-                    'Implementou sistema de autenticação', 
-                    'Migrou aplicação para cloud'
-                ]
-            },
-            {
-                company: 'Agência Digital',
-                position: 'Frontend Developer',
-                period: '2019 - 2021',
-                desc: 'Criação de websites responsivos e landing pages.',
-                achievements: [
-                    'Entregou +20 projetos', 
-                    'Implementou testes automatizados', 
-                    'Melhorou SEO dos sites'
-                ]
-            }
+            { id: 'browser', name: 'Navegador', color: '#06b6d4', icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z' },
+            { id: 'settings', name: 'Configs', color: '#6366f1', icon: 'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z' }
         ];
 
         const galleryImages = [
-            { id: 1, url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400', color: '#3b82f6' },
-            { id: 2, url: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=400', color: '#22c55e' },
-            { id: 3, url: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=400', color: '#f97316' },
-            { id: 4, url: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400', color: '#ec4899' },
-            { id: 5, url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400', color: '#8b5cf6' },
-            { id: 6, url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400', color: '#14b8a6' },
-            { id: 7, url: 'https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=400', color: '#a855f7' },
-            { id: 8, url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400', color: '#06b6d4' },
-            { id: 9, url: 'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=400', color: '#6366f1' }
+            { id: 1, url: 'projetos/projeto-4.png', color: '#3b82f6' },
+            { id: 2, url: 'projetos/projeto-3.png', color: '#22c55e' },
+            { id: 3, url: 'projetos/projeto-1.png', color: '#f97316' },
+            { id: 4, url: 'projetos/projeto-5.png', color: '#ec4899' },
+            { id: 5, url: 'projetos/projeto-8.png', color: '#8b5cf6' },
+            { id: 6, url: 'projetos/Portfolio.jpeg', color: '#14b8a6' }
         ];
+
+        /* ==================================
+           LÓGICA DO YOUTUBE DIRETO
+        ===================================*/
+        let isPlaying = false;
+        let currentSongIndex = 0;
+        let simulateProgress = null;
+        let fakeTime = 0;
 
         const songs = [
-            { title: 'Summer Vibes', artist: 'DJ Cool', duration: 225, emoji: '🌴' },
-            { title: 'Night Drive', artist: 'Synth Wave', duration: 195, emoji: '🌃' },
-            { title: 'Morning Coffee', artist: 'Jazz Quartet', duration: 240, emoji: '☕' },
-            { title: 'Workout Energy', artist: 'Beat Master', duration: 180, emoji: '💪' }
+            { title: 'Paranoid', artist: 'Black Sabbath', ytId: '0qanF-91aJo', emoji: '🤘', duration: 168 },
+            { title: 'Sirens', artist: 'Pearl Jam', ytId: 'qQXP6TDtW0w', emoji: '🚨', duration: 341 }
         ];
 
-        function enterPin(digit) {
-            if (pinInput.length < 4) {
-                pinInput += digit;
-                updatePinDisplay();
-                if (pinInput.length === 4) {
-                    checkPin();
-                }
+        function togglePlay() {
+            const playIcon = document.getElementById('playIcon');
+            const albumArt = document.getElementById('albumArt');
+            const iframe = document.getElementById('ytFakePlayer');
+            
+            if (isPlaying) {
+                // Parar (limpa a URL para interromper o som)
+                iframe.src = "";
+                isPlaying = false;
+                playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+                albumArt.classList.remove('playing');
+                clearInterval(simulateProgress);
+            } else {
+                // Tocar o YouTube de fundo (autoplay=1 e list=PL)
+                iframe.src = `https://www.youtube.com/embed/${songs[currentSongIndex].ytId}?autoplay=1&controls=0&mute=0`;
+                isPlaying = true;
+                playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+                albumArt.classList.add('playing');
+                showNotification('Música', `Tocando: ${songs[currentSongIndex].title}`);
+                startFakeProgress();
             }
         }
 
-        function clearPin() {
-            pinInput = pinInput.slice(0, -1);
-            updatePinDisplay();
+        function loadSong(index) {
+            const song = songs[index];
+            document.getElementById('songTitle').textContent = song.title;
+            document.getElementById('songArtist').textContent = song.artist;
+            document.getElementById('albumArt').textContent = song.emoji;
+            document.getElementById('duration').textContent = formatTime(song.duration);
+            
+            fakeTime = 0;
+            document.getElementById('progressFill').style.width = `0%`;
+            document.getElementById('currentTime').textContent = formatTime(0);
         }
 
-        function updatePinDisplay() {
-            const dots = document.querySelectorAll('.pin-dot');
-            dots.forEach((dot, index) => {
-                if (index < pinInput.length) {
-                    dot.classList.add('filled');
+        function nextSong() {
+            currentSongIndex = (currentSongIndex + 1) % songs.length;
+            loadSong(currentSongIndex);
+            if (isPlaying) {
+                isPlaying = false;
+                togglePlay();
+            }
+        }
+
+        function previousSong() {
+            currentSongIndex = (currentSongIndex - 1 + songs.length) % songs.length;
+            loadSong(currentSongIndex);
+            if (isPlaying) {
+                isPlaying = false;
+                togglePlay();
+            }
+        }
+
+        function startFakeProgress() {
+            clearInterval(simulateProgress);
+            const song = songs[currentSongIndex];
+            simulateProgress = setInterval(() => {
+                fakeTime++;
+                if (fakeTime >= song.duration) {
+                    clearInterval(simulateProgress);
+                    nextSong();
                 } else {
-                    dot.classList.remove('filled');
+                    const percent = (fakeTime / song.duration) * 100;
+                    document.getElementById('progressFill').style.width = `${percent}%`;
+                    document.getElementById('currentTime').textContent = formatTime(fakeTime);
                 }
+            }, 1000);
+        }
+
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = Math.floor(seconds % 60);
+            return `${m}:${s.toString().padStart(2, '0')}`;
+        }
+        
+        function enterPin(digit) {
+            if (pinInput.length < 4) {
+                pinInput += digit; updatePinDisplay();
+                if (pinInput.length === 4) checkPin();
+            }
+        }
+        function clearPin() { pinInput = pinInput.slice(0, -1); updatePinDisplay(); }
+        function updatePinDisplay() {
+            document.querySelectorAll('.pin-dot').forEach((dot, index) => {
+                dot.classList.toggle('filled', index < pinInput.length);
             });
         }
-
         function checkPin() {
             if (pinInput === correctPin) {
                 document.getElementById('lockScreen').classList.add('hidden');
                 isLocked = false;
-                showNotification('Sistema', 'Dispositivo desbloqueado com sucesso!');
+                showNotification('Sistema', 'Desbloqueado com sucesso!');
             } else {
-                const pinInputEl = document.getElementById('pinInput');
-                pinInputEl.style.animation = 'shake 0.5s';
-                setTimeout(() => {
-                    pinInputEl.style.animation = '';
-                    pinInput = '';
-                    updatePinDisplay();
-                }, 500);
+                pinInput = ''; updatePinDisplay();
             }
         }
 
-        function updateLockScreen() {
+        function updateClock() {
             const now = new Date();
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            const dateStr = now.toLocaleDateString('pt-BR', options);
-            
-            const lockTime = document.getElementById('lockTime');
-            const lockDate = document.getElementById('lockDate');
-            if (lockTime) lockTime.textContent = `${hours}:${minutes}`;
-            if (lockDate) lockDate.textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${h}:${m}`;
+            if(isLocked) document.getElementById('lockTime').textContent = `${h}:${m}`;
         }
+
         function showNotification(app, message) {
-            const notification = {
-                id: Date.now(),
-                app: app,
-                message: message,
-                time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
-            };
-            notifications.unshift(notification);
+            notifications.unshift({ app, message, time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) });
             if (notifications.length > 10) notifications.pop();
-            
             document.getElementById('batteryIcon').textContent = '🔋🔔';
-            setTimeout(() => {
-                document.getElementById('batteryIcon').textContent = '🔋';
-            }, 3000);
+            setTimeout(() => { document.getElementById('batteryIcon').textContent = '🔋'; }, 3000);
         }
 
         function toggleNotifications() {
             const panel = document.getElementById('notificationPanel');
             notificationsPanelOpen = !notificationsPanelOpen;
             panel.classList.toggle('active');
-            
             if (notificationsPanelOpen) {
-                renderNotifications();
+                const list = document.getElementById('notificationsList');
+                if (notifications.length === 0) { list.innerHTML = '<div style="color: rgba(255,255,255,0.6); text-align: center; padding: 40px;">Nenhuma notificação</div>'; return; }
+                list.innerHTML = notifications.map(n => `<div class="notification-item"><div class="notification-header"><div class="notification-app">${n.app}</div><div class="notification-time">${n.time}</div></div><div class="notification-body">${n.message}</div></div>`).join('');
             }
-        }
-
-        function renderNotifications() {
-            const list = document.getElementById('notificationsList');
-            if (notifications.length === 0) {
-                list.innerHTML = '<div style="color: rgba(255,255,255,0.6); text-align: center; padding: 40px;">Nenhuma notificação</div>';
-                return;
-            }
-            
-            list.innerHTML = notifications.map(notif => `
-                <div class="notification-item">
-                    <div class="notification-header">
-                        <div class="notification-app">${notif.app}</div>
-                        <div class="notification-time">${notif.time}</div>
-                    </div>
-                    <div class="notification-body">${notif.message}</div>
-                </div>
-            `).join('');
-        }
-
-
-        function init() {
-            updateClock();
-            updateLockScreen();
-            setInterval(updateClock, 1000);
-            setInterval(updateLockScreen, 60000);
-            renderApps();
-            renderExperience();
-            renderGallery();
-            renderWallpapers();
-            setupEventListeners();
-            updateMusicDisplay();
-            
-            setTimeout(() => showNotification('Sistema', 'Bem-vindo ao meu portfólio!'), 2000);
-            setTimeout(() => showNotification('Clima', 'São Paulo: 24°, parcialmente nublado'), 5000);
-        }
-
-        function updateClock() {
-            const now = new Date();
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            document.getElementById('clock').textContent = `${hours}:${minutes}`;
         }
 
         function renderApps() {
-            const grid = document.getElementById('appsGrid');
-            grid.innerHTML = apps.map(app => `
+            document.getElementById('appsGrid').innerHTML = apps.map(app => `
                 <div class="app-icon" onclick="openApp('${app.id}')" data-name="${app.name.toLowerCase()}">
-                    <div class="app-icon-bg" style="background: ${app.color};">
-                        <svg viewBox="0 0 24 24">
-                            <path d="${app.icon}"/>
-                        </svg>
-                    </div>
+                    <div class="app-icon-bg" style="background: ${app.color};"><svg viewBox="0 0 24 24"><path d="${app.icon}"/></svg></div>
                     <div class="app-label">${app.name}</div>
                 </div>
             `).join('');
         }
 
-
-        function renderExperience() {
-            const content = document.getElementById('experienceContent');
-            content.innerHTML = experiences.map(exp => `
-                <div class="card">
-                    <div class="timeline-item">
-                        <div class="timeline-dot">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/>
-                            </svg>
-                        </div>
-                        <h2 style="color: #a855f7;">${exp.position}</h2>
-                        <p style="margin: 0;"><strong>${exp.company}</strong></p>
-                        <p style="font-size: 12px; color: #999;">${exp.period}</p>
-                        <p>${exp.desc}</p>
-                        <ul style="margin: 0; padding-left: 20px;">
-                            ${exp.achievements.map(achievement => `<li style="margin-bottom: 4px;">${achievement}</li>`).join('')}
-                        </ul>
-                    </div>
-                </div>
-            `).join('');
-        }
-
         function renderGallery() {
-            const grid = document.getElementById('galleryGrid');
-            grid.innerHTML = galleryImages.map(img => `
+            document.getElementById('galleryGrid').innerHTML = galleryImages.map(img => `
                 <div class="gallery-item" style="background: ${img.color};" onclick="openGalleryModal('${img.url}')">
-                    <img src="${img.url}" alt="Gallery image ${img.id}" loading="lazy">
+                    <img src="${img.url}" alt="Projeto ${img.id}" loading="lazy">
                 </div>
             `).join('');
         }
 
         function renderWallpapers() {
-            const grid = document.getElementById('wallpaperGrid');
-            grid.innerHTML = wallpapers.map(wp => {
+            document.getElementById('wallpaperGrid').innerHTML = wallpapers.map(wp => {
                 const selected = wp.id === currentWallpaper ? 'selected' : '';
                 return `<div class="wallpaper-option ${selected}" style="background: ${wp.gradient};" onclick="changeWallpaper('${wp.id}')"></div>`;
             }).join('');
@@ -861,39 +609,23 @@
 
         function openApp(appId) {
             if (currentApp === appId) return;
-
-            if (!recentApps.includes(appId)) {
-                recentApps.unshift(appId);
-                if (recentApps.length > 5) recentApps.pop();
-            }
-
+            if (!recentApps.includes(appId)) { recentApps.unshift(appId); if (recentApps.length > 5) recentApps.pop(); }
             document.getElementById('homeScreen').style.display = 'none';
             document.getElementById('recentApps').classList.remove('active');
             document.getElementById('notificationPanel').classList.remove('active');
             notificationsPanelOpen = false;
-            document.querySelectorAll('.app-screen').forEach(screen => {
-                screen.classList.remove('active');
-            });
-
+            document.querySelectorAll('.app-screen').forEach(screen => screen.classList.remove('active'));
+            
             const appScreen = document.getElementById(appId + 'App');
             if (appScreen) {
-                appScreen.classList.add('active');
-                currentApp = appId;
-
-                if (appId === 'browser') {
-                    loadBrowserUrl(document.getElementById('urlBar').value);
-                } else if (appId === 'settings') {
-                    renderWallpapers();
-                }
-                
-                showNotification(apps.find(a => a.id === appId).name, 'App aberto');
+                appScreen.classList.add('active'); currentApp = appId;
+                if (appId === 'browser') loadBrowserUrl(document.getElementById('urlBar').value);
+                else if (appId === 'settings') renderWallpapers();
             }
         }
 
         function goHome() {
-            document.querySelectorAll('.app-screen').forEach(screen => {
-                screen.classList.remove('active');
-            });
+            document.querySelectorAll('.app-screen').forEach(screen => screen.classList.remove('active'));
             document.getElementById('recentApps').classList.remove('active');
             document.getElementById('notificationPanel').classList.remove('active');
             notificationsPanelOpen = false;
@@ -901,307 +633,95 @@
             currentApp = null;
         }
 
-        function goBack() {
-            if (currentApp) {
-                goHome();
-            }
-        }
+        function goBack() { if (currentApp) goHome(); }
 
         function toggleRecent() {
             const recentScreen = document.getElementById('recentApps');
-            const isActive = recentScreen.classList.contains('active');
-
-            if (isActive) {
+            if (recentScreen.classList.contains('active')) {
                 recentScreen.classList.remove('active');
-                if (currentApp) {
-                    document.getElementById(currentApp + 'App').classList.add('active');
-                } else {
-                    document.getElementById('homeScreen').style.display = 'block';
-                }
+                if (currentApp) document.getElementById(currentApp + 'App').classList.add('active');
+                else document.getElementById('homeScreen').style.display = 'block';
             } else {
                 document.getElementById('homeScreen').style.display = 'none';
                 document.getElementById('notificationPanel').classList.remove('active');
-                notificationsPanelOpen = false;
-                document.querySelectorAll('.app-screen').forEach(screen => {
-                    screen.classList.remove('active');
-                });
-                recentScreen.classList.add('active');
-                renderRecentApps();
+                document.querySelectorAll('.app-screen').forEach(s => s.classList.remove('active'));
+                recentScreen.classList.add('active'); renderRecentApps();
             }
         }
 
         function renderRecentApps() {
             const list = document.getElementById('recentAppsList');
-            if (recentApps.length === 0) {
-                list.innerHTML = '<p style="color: #999; text-align: center; margin-top: 40px;">Nenhum app recente</p>';
-                return;
-            }
-
+            if (recentApps.length === 0) { list.innerHTML = '<p style="color: #999; text-align: center; margin-top: 40px;">Nenhum app recente</p>'; return; }
             list.innerHTML = recentApps.map(appId => {
                 const app = apps.find(a => a.id === appId);
-                return `
-                    <div class="recent-app-card" onclick="openApp('${app.id}'); document.getElementById('recentApps').classList.remove('active');">
-                        <button class="close-app-btn" onclick="event.stopPropagation(); closeApp('${app.id}')">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-                            </svg>
-                        </button>
+                return `<div class="recent-app-card" onclick="openApp('${app.id}'); document.getElementById('recentApps').classList.remove('active');">
+                        <button class="close-app-btn" onclick="event.stopPropagation(); closeApp('${app.id}')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
                         <div class="recent-app-title">${app.name}</div>
-                        <div class="recent-app-preview" style="background: ${app.color};">
-                            <svg viewBox="0 0 24 24" style="width: 48px; height: 48px; fill: white;">
-                                <path d="${app.icon}"/>
-                            </svg>
-                        </div>
-                    </div>
-                `;
+                        <div class="recent-app-preview" style="background: ${app.color};"><svg viewBox="0 0 24 24" style="width: 48px; height: 48px; fill: white;"><path d="${app.icon}"/></svg></div>
+                    </div>`;
             }).join('');
         }
-
-        function closeApp(appId) {
-            recentApps = recentApps.filter(id => id !== appId);
-            renderRecentApps();
-            showNotification('Sistema', 'App fechado');
-        }
+        function closeApp(appId) { recentApps = recentApps.filter(id => id !== appId); renderRecentApps(); }
 
         function loadBrowserUrl(url) {
-            if (!url.startsWith('http://') && !url.startsWith('https://')) {
-                url = 'https://' + url;
-            }
-
+            if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
             const iframe = document.getElementById('browserFrame');
-            iframe.src = url;
-
-            if (browserCurrentIndex < browserHistory.length - 1) {
-                browserHistory = browserHistory.slice(0, browserCurrentIndex + 1);
-            }
-            browserHistory.push(url);
-            browserCurrentIndex = browserHistory.length - 1;
-
+            iframe.src = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+            if (browserCurrentIndex < browserHistory.length - 1) browserHistory = browserHistory.slice(0, browserCurrentIndex + 1);
+            browserHistory.push(url); browserCurrentIndex = browserHistory.length - 1;
             document.getElementById('urlBar').value = url;
         }
+        function browserBack() { if (browserCurrentIndex > 0) { browserCurrentIndex--; const url = browserHistory[browserCurrentIndex]; document.getElementById('browserFrame').src = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`; document.getElementById('urlBar').value = url; } }
+        function browserForward() { if (browserCurrentIndex < browserHistory.length - 1) { browserCurrentIndex++; const url = browserHistory[browserCurrentIndex]; document.getElementById('browserFrame').src = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`; document.getElementById('urlBar').value = url; } }
+        function browserRefresh() { document.getElementById('browserFrame').src = document.getElementById('browserFrame').src; }
 
-        function browserBack() {
-            if (browserCurrentIndex > 0) {
-                browserCurrentIndex--;
-                const url = browserHistory[browserCurrentIndex];
-                document.getElementById('browserFrame').src = url;
-                document.getElementById('urlBar').value = url;
-            }
-        }
+        function openGalleryModal(url) { document.getElementById('galleryModalImage').src = url; document.getElementById('galleryModal').classList.add('active'); }
+        function closeGalleryModal() { document.getElementById('galleryModal').classList.remove('active'); }
 
-        function browserForward() {
-            if (browserCurrentIndex < browserHistory.length - 1) {
-                browserCurrentIndex++;
-                const url = browserHistory[browserCurrentIndex];
-                document.getElementById('browserFrame').src = url;
-                document.getElementById('urlBar').value = url;
-            }
-        }
-
-        function browserRefresh() {
-            const iframe = document.getElementById('browserFrame');
-            iframe.src = iframe.src;
-        }
-
-        function openGalleryModal(imageUrl) {
-            const modal = document.getElementById('galleryModal');
-            const img = document.getElementById('galleryModalImage');
-            img.src = imageUrl;
-            modal.classList.add('active');
-        }
-
-        function closeGalleryModal() {
-            document.getElementById('galleryModal').classList.remove('active');
-        }
-
-        function updateMusicDisplay() {
-            const song = songs[currentSongIndex];
-            document.getElementById('songTitle').textContent = song.title;
-            document.getElementById('songArtist').textContent = song.artist;
-            document.getElementById('albumArt').textContent = song.emoji;
-            document.getElementById('duration').textContent = formatTime(song.duration);
-        }
-
-        function togglePlay() {
-            isPlaying = !isPlaying;
-            const albumArt = document.getElementById('albumArt');
-            const playIcon = document.getElementById('playIcon');
-            
-            if (isPlaying) {
-                albumArt.classList.add('playing');
-                playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-                startMusicProgress();
-                showNotification('Música', `Reproduzindo: ${songs[currentSongIndex].title}`);
-            } else {
-                albumArt.classList.remove('playing');
-                playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
-                stopMusicProgress();
-            }
-        }
-
-        function startMusicProgress() {
-            const song = songs[currentSongIndex];
-            musicInterval = setInterval(() => {
-                currentTime++;
-                if (currentTime >= song.duration) {
-                    currentTime = 0;
-                    nextSong();
-                }
-                updateProgress();
-            }, 1000);
-        }
-
-        function stopMusicProgress() {
-            if (musicInterval) {
-                clearInterval(musicInterval);
-                musicInterval = null;
-            }
-        }
-
-        function updateProgress() {
-            const song = songs[currentSongIndex];
-            const percent = (currentTime / song.duration) * 100;
-            document.getElementById('progressFill').style.width = percent + '%';
-            document.getElementById('currentTime').textContent = formatTime(currentTime);
-        }
-
-        function formatTime(seconds) {
-            const mins = Math.floor(seconds / 60);
-            const secs = seconds % 60;
-            return `${mins}:${String(secs).padStart(2, '0')}`;
-        }
-
-        function nextSong() {
-            stopMusicProgress();
-            currentSongIndex = (currentSongIndex + 1) % songs.length;
-            currentTime = 0;
-            updateMusicDisplay();
-            updateProgress();
-            if (isPlaying) {
-                startMusicProgress();
-                showNotification('Música', `Reproduzindo: ${songs[currentSongIndex].title}`);
-            }
-        }
-
-        function previousSong() {
-            stopMusicProgress();
-            currentSongIndex = (currentSongIndex - 1 + songs.length) % songs.length;
-            currentTime = 0;
-            updateMusicDisplay();
-            updateProgress();
-            if (isPlaying) {
-                startMusicProgress();
-                showNotification('Música', `Reproduzindo: ${songs[currentSongIndex].title}`);
-            }
-        }
-
-        function changeWallpaper(wallpaperId) {
-            currentWallpaper = wallpaperId;
-            const wallpaper = wallpapers.find(wp => wp.id === wallpaperId);
-            if (wallpaper) {
-                document.getElementById('screenContainer').style.background = wallpaper.gradient;
-                renderWallpapers();
-                showNotification('Configurações', 'Papel de parede alterado');
-            }
-        }
-
-        function toggleSetting(element) {
-            element.classList.toggle('active');
-        }
-
+        function changeWallpaper(id) { currentWallpaper = id; const wp = wallpapers.find(w => w.id === id); if (wp) { document.getElementById('screenContainer').style.background = wp.gradient; renderWallpapers(); } }
+        
         function toggleDarkMode() {
-            isDarkMode = !isDarkMode;
-            document.getElementById('darkMode').classList.toggle('active');
-            
-            const elements = [
-                '.experienceApp',
-                '.contact-info',
-                '.project-info',
-                '.phone-container',
-                '.screen-container',
-                '.app-screen',
-                '.app-content',
-                '.card',
-                '.tag',
-                '.settings-item',
-                '.timeline-dot',
-                '.contact-icon',
-                '.skill-bar',
-                'input',
-                'textarea',
-                '.browser-toolbar',
-                '.url-bar',
-                '.control-btn'
-            ];
-            
-            elements.forEach(selector => {
-                document.querySelectorAll(selector).forEach(el => {
-                    el.classList.toggle('dark-mode');
-                });
-            });
-            
-            showNotification('Configurações', isDarkMode ? 'Modo escuro ativado' : 'Modo claro ativado');
+            isDarkMode = !isDarkMode; document.getElementById('darkMode').classList.toggle('active');
+            const els = ['.phone-container','.screen-container','.app-screen','.card','.tag','.settings-item','.timeline-dot','.contact-icon','.skill-bar','.project-info','.project-card','.project-header h3','.tech-tag','.contact-info','.summary-item','.skill-category-detailed','.skill-experience','input','textarea','.browser-toolbar','.url-bar','.control-btn','.progress-bar','.song-artist'];
+            els.forEach(s => document.querySelectorAll(s).forEach(el => el.classList.toggle('dark-mode')));
         }
 
-          
-        function filterApps(query) {
-            const appIcons = document.querySelectorAll('.app-icon');
-            const lowerQuery = query.toLowerCase();
-            
-            appIcons.forEach(icon => {
-                const appName = icon.getAttribute('data-name');
-                if (appName.includes(lowerQuery)) {
-                    icon.style.display = 'flex';
-                } else {
-                    icon.style.display = 'none';
-                }
+        function filterApps(q) {
+            const lowQ = q.toLowerCase();
+            document.querySelectorAll('.app-icon').forEach(icon => {
+                icon.style.display = icon.getAttribute('data-name').includes(lowQ) ? 'flex' : 'none';
             });
         }
 
-
-        function setupEventListeners() {
+        function init() {
+            updateClock(); setInterval(updateClock, 1000);
+            renderApps(); renderGallery(); renderWallpapers();
+            
+            // Inicializa a primeira música na interface, mas sem autoplay
+            loadSong(currentSongIndex);
+            
             document.getElementById('contactForm').addEventListener('submit', (e) => {
                 e.preventDefault();
-                showNotification('Contato', 'Mensagem enviada com sucesso!');
-                e.target.reset();
-            });
+                const form = e.target;
+                const btn = form.querySelector('button[type="submit"]');
+                const origHtml = btn.innerHTML;
+                btn.innerHTML = 'Enviando...'; btn.disabled = true;
 
-            document.getElementById('browserBack').addEventListener('click', browserBack);
-            document.getElementById('browserForward').addEventListener('click', browserForward);
-            document.getElementById('browserRefresh').addEventListener('click', browserRefresh);
-            document.getElementById('browserGo').addEventListener('click', () => {
-                loadBrowserUrl(document.getElementById('urlBar').value);
-            });
-            document.getElementById('urlBar').addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') {
-                    loadBrowserUrl(document.getElementById('urlBar').value);
+                if (typeof emailjs !== 'undefined') {
+                    emailjs.sendForm('service_glfu4ak', 'template_g9boo8j', form).then(() => {
+                        showNotification('Contato', 'Mensagem enviada com sucesso!'); form.reset();
+                    }).catch((error) => {
+                        showNotification('Erro', 'Não foi possível enviar.');
+                    }).finally(() => { btn.innerHTML = origHtml; btn.disabled = false; });
                 }
             });
 
+            document.getElementById('urlBar').addEventListener('keypress', (e) => { if (e.key === 'Enter') loadBrowserUrl(e.target.value); });
 
-            let touchStartX = 0;
-            let touchEndX = 0;
-            
-            document.addEventListener('touchstart', (e) => {
-                touchStartX = e.changedTouches[0].screenX;
-            });
-            
-            document.addEventListener('touchend', (e) => {
-                touchEndX = e.changedTouches[0].screenX;
-                handleSwipe();
-            });
-            
-            function handleSwipe() {
-                const swipeDistance = touchEndX - touchStartX;
-                if (Math.abs(swipeDistance) > 100) {
-                    if (swipeDistance > 0 && currentApp) {
-                        goBack();
-                    }
-                }
-            }
+            setTimeout(() => showNotification('Sistema', 'Bem-vindo ao meu portfólio!'), 2000);
         }
-        init();
+
+        window.onload = init;
     </script>
-    <script type="module" src="script"></script>
 </body>
 </html>
